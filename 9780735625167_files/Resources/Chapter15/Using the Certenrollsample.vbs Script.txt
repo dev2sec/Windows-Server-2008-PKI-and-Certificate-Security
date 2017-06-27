@@ -1,0 +1,29 @@
+*****************************************************************
+* This script is from the Microsoft Press Book titled           *
+* "Microsoft® Windows Server™ 2008 PKI and Certificate Security" * 
+*  by Brian Komar                                               *
+*****************************************************************
+http://www.microsoft.com/MSPress/books/9549.aspx
+
+
+The Certenrollsample.vbs script is an example of a certenroll.dll script for Windows Vista and Windows Server 2008. 
+The enroll.vbs script uses xenroll.dll which is deprecated for Windows Vista and Windows Server 2008
+
+cscript.exe CertEnrollSample.vbs /tn "Template Name" /fn "Certificate Friendly Name" /desc "Certificate Description" /context "Certifcate Request Context (user, machine, admin)""
+
+
+For example:
+cscript CertEnrollSample.vbs /tn "CliAuth" /fn "My ClientAuth Cert" /desc "Client Authentication Certificate" /context user
+
+will:
+ 
+- enroll a certificate based on the User Signature Only certificate template (CliAuth), 
+- assign a friendly name of "My ClientAuth cert"
+- provide a description of Client authentication certificate
+- store the certificate in the user's profile.
+
+
+Regards,
+
+Brian Komar
+Kenneth Jackson

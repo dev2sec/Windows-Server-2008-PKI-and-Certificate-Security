@@ -1,0 +1,3290 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0073)http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx -->
+<HTML dir=ltr><HEAD><TITLE>Encrypting File System in Windows XP and Windows Server 2003</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content=en-us name=MS.LOCALE>
+<META 
+content="This article provides a technical walkthrough illustrating how to use data recovery and protection features in the Windows Server System. Also included are best practices and the steps needed to build an effective data recovery and protection strategy." 
+name=description>
+<META content="encryption,EFS,data recovery,certificate,keys,webdav" 
+name=keywords><LINK 
+href="Encrypting File System in Windows XP and Windows Server 2003_files/templatecss" 
+type=text/css rel=Stylesheet><LINK 
+href="Encrypting File System in Windows XP and Windows Server 2003_files/css.aspx" 
+type=text/css rel=Stylesheet>
+<SCRIPT language=Javascript 
+src="Encrypting File System in Windows XP and Windows Server 2003_files/js.aspx" 
+type=text/javascript></SCRIPT>
+
+<SCRIPT language=Javascript 
+src="Encrypting File System in Windows XP and Windows Server 2003_files/menujs" 
+type=text/javascript></SCRIPT>
+<LINK 
+href="C:\brian\PKIBook\Chapters\1\CD\Encrypting File System in Windows XP and Windows Server 2003_files\css(1).aspx" 
+type=text/css rel=stylesheet>
+<SCRIPT language=JavaScript>var doImage = doImage;
+var TType = TType;
+
+function mhHover(tbl, idx, cls)
+{
+	var t, d;
+	if (document.getElementById)
+		t = document.getElementById(tbl);
+	else
+		t = document.all(tbl);
+	if (t == null) return;
+	if (t.getElementsByTagName)
+		d = t.getElementsByTagName("TD");
+	else
+		d = t.all.tags("TD");
+	if (d == null) return;
+	if (d.length <= idx) return;
+	d[idx].className = cls;
+}
+
+function setMSResearch() {
+  var time = new Date();
+  if( document.cookie.indexOf( 'msresearch=1 ') == -1 ) {
+    document.cookie = 'msresearch=' + time.getTime() + ':' + escape( document.location) + ':' + escape( document.referrer) + '; path=/; domain=.microsoft.com; ';
+  }
+}
+
+function footerjs(doc)
+{
+	if (doImage == null)
+	{
+		var tt = TType == null ? "PV" : TType;
+		doc.write('<layer visibility="hide"><div style="display:none"><img src="http://c.microsoft.com/trans_pixel.asp?source=www&TYPE=' + tt + '&p=technet_prodtechnol_winxppro_deploy&r=http%3a%2f%2fwww.microsoft.com%2ftechnet%2fsecurity%2ftopics%2fcrypto%2fdefault.mspx" width=0 height=0 hspace=0 vspace=0 border=0 /></div></layer>');
+	}
+
+	if( ( document.cookie.indexOf( 'msresearch=1 ') == -1 ) 
+	 && ( document.cookie.indexOf( 'msresearch=')   != -1 ) ) {
+	  setInterval( "setMSResearch()", 1000 );
+	}
+}</SCRIPT>
+
+<SCRIPT language=Javascript>
+					if (self.name == "MNPMainFrame") top.location.href = self.location.href;
+				</SCRIPT>
+
+<META content=favorite name=save>
+<META content="MSHTML 6.00.2800.1400" name=GENERATOR></HEAD>
+<BODY bgColor=#ffffff leftMargin=0 topMargin=0 marginheight="0" 
+marginwidth="0"><A name=top></A>
+<DIV id=msviMasthead 
+xmlns:Utility="http://www.microsoft.com/MSCOM/VisualIdentity/Utility">
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+  <TBODY>
+  <TR>
+    <TD width="100%">
+      <TABLE height=22 cellSpacing=0 cellPadding=0 width="100%" border=0>
+        <TBODY>
+        <TR>
+          <TD id=msviRegionIdGraphic bgColor=#ffffff></TD>
+          <TD id=msviRegionGradient1 
+          style="FILTER: progid:DXImageTransform.Microsoft.Gradient(startColorStr='#FFFFFF', endColorStr='#C5C5C5', gradientType='1')" 
+          width="50%"></TD>
+          <TD id=msviRegionGradient2 
+          style="FILTER: progid:DXImageTransform.Microsoft.Gradient(startColorStr='#C5C5C5', endColorStr='#8B8B8B', gradientType='1')" 
+          width="50%"></TD></TR></TBODY></TABLE></TD>
+    <TD id=msviGlobalToolbar dir=ltr noWrap align=left bgColor=#8b8b8b 
+height=22>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=gt0 onmouseover="mhHover('msviGlobalToolbar', 0, 'gt1')" 
+          onmouseout="mhHover('msviGlobalToolbar', 0, 'gt0')" noWrap><A 
+            href="http://www.microsoft.com/">Microsoft.com Home</A></TD>
+          <TD class=gtsep>|</TD>
+          <TD class=gt0 onmouseover="mhHover('msviGlobalToolbar', 2, 'gt1')" 
+          onmouseout="mhHover('msviGlobalToolbar', 2, 'gt0')" noWrap><A 
+            href="http://www.microsoft.com/library/toolbar/3.0/sitemap/en-us.mspx">Site 
+            Map</A></TD></TR></TBODY></TABLE></TD></TR>
+  <TR vAlign=top>
+    <TD width="100%">
+      <TABLE height=42 cellSpacing=0 cellPadding=0 width="100%" border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD id=msviBrandBanner bgColor=#ffffff><A 
+            href="http://www.microsoft.com/technet"><IMG title="" height=42 
+            alt=TechNet 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/TechNet_masthead_ltr.gif" 
+            width=225 border=0></A></TD>
+          <TD 
+          style="FILTER: progid:DXImageTransform.Microsoft.Gradient(startColorStr='#FFFFFF', endColorStr='#ADADAD', gradientType='1')" 
+          width="100%"></TD></TR></TBODY></TABLE></TD>
+    <TD id=msviGlobalSearch bgColor=#adadad>Search Microsoft.com for:<BR>
+      <FORM id=msviSearchForm action=/library/toolbar/3.0/search.aspx><INPUT 
+      type=hidden value=en-us name=View><INPUT type=hidden value=iso-8859-1 
+      name=charset><NOBR>
+      <DIV style="HEIGHT: 18px"><INPUT id=msviSearchBox maxLength=255 name=qu><INPUT id=msviGoButton type=submit value=Go></DIV></NOBR></FORM></TD></TR></TBODY></TABLE>
+<DIV id=msviMastheadHR></DIV></DIV>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+  <TBODY>
+  <TR vAlign=top>
+    <TD style="OVERFLOW-X: hidden" width=181 height="100%">
+      <TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+        <TBODY>
+        <TR>
+          <TD class=mnpQuickSearch dir=ltr 
+          style="BACKGROUND: #cccccc; COLOR: #000000">
+            <FORM style="MARGIN: 0px" 
+            action=/technet/searchredir.aspx><NOBR><FONT color=#000000>Search 
+            for</FONT><BR><INPUT class=mnpSearchBox id=qu style="WIDTH: 165px" 
+            maxLength=255 name=qu><BR>
+            <TABLE style="MARGIN-TOP: 2px" cellSpacing=0 cellPadding=0 
+            width="100%" border=0>
+              <TBODY>
+              <TR>
+                <TD class=mnpQuickSearch 
+                style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; PADDING-TOP: 0px" 
+                width="100%"><SELECT class=mnpSearchScopes 
+                  style="WIDTH: 137px" name=id><OPTION value=5 
+                    selected>TechNet</OPTION><OPTION value=1>Knowledge 
+                    Base</OPTION></SELECT></TD>
+                <TD><INPUT class=mnpSearchButton type=submit value=Go><BR></TD></TR></TBODY></TABLE></NOBR></FORM></TD></TR></TBODY></TABLE>
+      <DIV class=mnpMenuTop id=mnpMenuTop dir=ltr 
+      style="OVERFLOW-X: hidden; WIDTH: 181px" 
+      parent="/technet/prodtechnol/winxppro/deploy/default.mspx" 
+      url="/technet/prodtechnol/winxppro/deploy/cryptfs.mspx">
+      <DIV class=mnpInherit>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1"><IMG 
+      class=mnpMenuArrow title="" style="LEFT: 166px; VISIBILITY: hidden" 
+      height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/default.mspx">TechNet 
+Home</A></DIV>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1" 
+      menu="m717e01f5d0d04cbf8780cf133a62ee36"><IMG class=mnpMenuArrow title="" 
+      style="LEFT: 166px; VISIBILITY: hidden" height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/prodtechnol/default.mspx">Products 
+      &amp; Technologies</A></DIV>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1" 
+      menu="m8fa9ef38cd4745e0bed9195ff4ad0d44"><IMG class=mnpMenuArrow title="" 
+      style="LEFT: 166px; VISIBILITY: hidden" height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/itsolutions/default.mspx">IT 
+      Solutions</A></DIV>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1" 
+      menu="m5264cae8f56d47aca2297d3819dd4d88"><IMG class=mnpMenuArrow title="" 
+      style="LEFT: 166px; VISIBILITY: hidden" height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/Security/default.mspx">Security</A></DIV>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1"><IMG 
+      class=mnpMenuArrow title="" style="LEFT: 166px; VISIBILITY: hidden" 
+      height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/community/scriptcenter/default.mspx">Script 
+      Center</A></DIV>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1" 
+      menu="mab3d2d3e364941588303d9c88abbe6fa"><IMG class=mnpMenuArrow title="" 
+      style="LEFT: 166px; VISIBILITY: hidden" height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/community/default.mspx">Community</A></DIV>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1"><IMG 
+      class=mnpMenuArrow title="" style="LEFT: 166px; VISIBILITY: hidden" 
+      height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/Downloads/default.mspx">Downloads</A></DIV>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1"><IMG 
+      class=mnpMenuArrow title="" style="LEFT: 166px; VISIBILITY: hidden" 
+      height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/traincert/default.mspx">IT Training 
+      &amp; Certification</A></DIV>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1"><IMG 
+      class=mnpMenuArrow title="" style="LEFT: 166px; VISIBILITY: hidden" 
+      height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/support/default.mspx">Troubleshooting 
+      &amp; Support</A></DIV>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1" 
+      menu="mecbfdfe8e58b4cdc8b2052d10a6d7dfa"><IMG class=mnpMenuArrow title="" 
+      style="LEFT: 166px; VISIBILITY: hidden" height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/abouttn/default.mspx">TechNet 
+      Program</A></DIV>
+      <DIV class=mnpMenuBorder style="WIDTH: 180px"></DIV>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1"><IMG 
+      class=mnpMenuArrow title="" style="LEFT: 166px; VISIBILITY: hidden" 
+      height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/archive/default.mspx" 
+      target=_blank>Archive</A></DIV>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1"><IMG 
+      class=mnpMenuArrow title="" style="LEFT: 166px; VISIBILITY: hidden" 
+      height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/sitemap.mspx">TechNet Site 
+      Map</A></DIV>
+      <DIV class=mnpMenuRow 
+      style="BORDER-LEFT-COLOR: #f1f1f1; BACKGROUND: #f1f1f1; OVERFLOW-X: hidden; BORDER-BOTTOM-COLOR: #f1f1f1; WIDTH: 176px; BORDER-TOP-COLOR: #f1f1f1; BORDER-RIGHT-COLOR: #f1f1f1"><IMG 
+      class=mnpMenuArrow title="" style="LEFT: 166px; VISIBILITY: hidden" 
+      height=7 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrowLTR.gif" 
+      width=4 border=0><A 
+      href="http://www.microsoft.com/technet/worldwide/default.mspx">TechNet 
+      Worldwide</A></DIV>
+      <DIV class=mnpMenuBorder 
+      style="MARGIN-BOTTOM: 0px; WIDTH: 180px"></DIV></DIV></DIV>
+      <DIV class=mnpAds 
+      style="BORDER-RIGHT: #999999 1px solid; BORDER-TOP: #999999 0px solid; BACKGROUND: #f1f1f1; MARGIN-BOTTOM: 20px; BORDER-LEFT: #999999 0px solid; WIDTH: 181px; BORDER-BOTTOM: #999999 0px solid; HEIGHT: 100%">
+      <CENTER>
+      <DIV 
+      style="BACKGROUND: none transparent scroll repeat 0% 0%; HEIGHT: 20px"></DIV><A 
+      href="http://go.microsoft.com/?LinkID=387845"><IMG 
+      alt="Register for TechEd" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/LtNav_image_1.gif" 
+      border=0></A><BR>
+      <DIV 
+      style="BACKGROUND: none transparent scroll repeat 0% 0%; HEIGHT: 20px"></DIV><A 
+      href="http://go.microsoft.com/?LinkID=444841"><IMG 
+      alt="Attend Security Summit" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/LtNav_image_2.gif" 
+      border=0></A><BR></CENTER></DIV></TD>
+    <TD dir=ltr oncopy="e++; SetFirst('5');" width="100%">
+      <DIV 
+      style="PADDING-RIGHT: 15px; PADDING-LEFT: 20px; PADDING-BOTTOM: 0px; PADDING-TOP: 0px">
+      <DIV class=ancestorLinks><NOBR><A 
+      href="http://www.microsoft.com/technet/default.mspx">TechNet Home</A> &gt; 
+      </NOBR><NOBR><A 
+      href="http://www.microsoft.com/technet/prodtechnol/default.mspx">Products 
+      &amp; Technologies</A> &gt; </NOBR><NOBR><A 
+      href="http://www.microsoft.com/technet/prodtechnol/desktopos.mspx">Desktop 
+      Operating Systems</A> &gt; </NOBR><NOBR><A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/default.mspx">Windows 
+      XP Professional</A> &gt; </NOBR><NOBR><A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/default.mspx">Deploy</A></NOBR></DIV>
+      <H1>Encrypting File System in Windows XP and Windows Server 2003</H1>
+      <DIV class=date>Published: August 1, 2002<SPAN class=datePipe> | 
+      </SPAN>Updated: April 11, 2003</DIV>
+      <DIV class=overview>
+      <P><I>Operating System </I></P>
+      <P><I>Microsoft Corporation </I></P>
+      <P><B>Abstract </B></P>
+      <P>Microsoft® Windows® XP and Windows Server 2003 provide many 
+      enhancements in the area of data protection— especially Encrypting File 
+      System (EFS). This article provides a technical walkthrough that 
+      illustrates how to use important data recovery and protection features in 
+      various Windows platforms. Also included are best practices and the steps 
+      needed to build an effective data recovery and protection strategy. 
+      </P></DIV>
+      <CENTER><IMG title="" height=6 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/3squares.gif" 
+      width=30 border=0></CENTER>
+      <DIV style="HEIGHT: 18px"></DIV>
+      <H5 style="PADDING-TOP: 2px">On This Page</H5>
+      <TABLE style="MARGIN-TOP: 7px; MARGIN-BOTTOM: 12px" cellSpacing=0 
+      cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection122121120120"><IMG 
+            height=9 alt="Introduction " hspace=4 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_down.gif" 
+            width=7 vspace=2 border=0></A></TD>
+          <TD class=onThisPage><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection122121120120">Introduction 
+            </A></TD></TR>
+        <TR vAlign=top>
+          <TD><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection123121120120"><IMG 
+            height=9 
+            alt="EFS Enhancements in Windows XP and Windows Server 2003 " 
+            hspace=4 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_down.gif" 
+            width=7 vspace=2 border=0></A></TD>
+          <TD class=onThisPage><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection123121120120">EFS 
+            Enhancements in Windows XP and Windows Server 2003 </A></TD></TR>
+        <TR vAlign=top>
+          <TD><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection124121120120"><IMG 
+            height=9 alt="Data Recovery Overview " hspace=4 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_down.gif" 
+            width=7 vspace=2 border=0></A></TD>
+          <TD class=onThisPage><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection124121120120">Data 
+            Recovery Overview </A></TD></TR>
+        <TR vAlign=top>
+          <TD><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection125121120120"><IMG 
+            height=9 alt="Data Recovery Using EFS " hspace=4 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_down.gif" 
+            width=7 vspace=2 border=0></A></TD>
+          <TD class=onThisPage><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection125121120120">Data 
+            Recovery Using EFS </A></TD></TR>
+        <TR vAlign=top>
+          <TD><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection126121120120"><IMG 
+            height=9 alt="Data Recovery—Best Practices " hspace=4 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_down.gif" 
+            width=7 vspace=2 border=0></A></TD>
+          <TD class=onThisPage><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection126121120120">Data 
+            Recovery—Best Practices </A></TD></TR>
+        <TR vAlign=top>
+          <TD><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection127121120120"><IMG 
+            height=9 alt="Data Protection—Best Practices " hspace=4 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_down.gif" 
+            width=7 vspace=2 border=0></A></TD>
+          <TD class=onThisPage><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection127121120120">Data 
+            Protection—Best Practices </A></TD></TR>
+        <TR vAlign=top>
+          <TD><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection128121120120"><IMG 
+            height=9 alt="Data Recovery Versus Key Recovery " hspace=4 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_down.gif" 
+            width=7 vspace=2 border=0></A></TD>
+          <TD class=onThisPage><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection128121120120">Data 
+            Recovery Versus Key Recovery </A></TD></TR>
+        <TR vAlign=top>
+          <TD><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection129121120120"><IMG 
+            height=9 alt="Troubleshooting " hspace=4 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_down.gif" 
+            width=7 vspace=2 border=0></A></TD>
+          <TD class=onThisPage><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection129121120120">Troubleshooting 
+            </A></TD></TR>
+        <TR vAlign=top>
+          <TD><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection130121120120"><IMG 
+            height=9 alt="Summary " hspace=4 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_down.gif" 
+            width=7 vspace=2 border=0></A></TD>
+          <TD class=onThisPage><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection130121120120">Summary 
+            </A></TD></TR>
+        <TR vAlign=top>
+          <TD><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection131121120120"><IMG 
+            height=9 alt="Related Links " hspace=4 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_down.gif" 
+            width=7 vspace=2 border=0></A></TD>
+          <TD class=onThisPage><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection131121120120">Related 
+            Links </A></TD></TR>
+        <TR vAlign=top>
+          <TD><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection132121120120"><IMG 
+            height=9 alt="Knowledge Base Articles on EFS " hspace=4 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_down.gif" 
+            width=7 vspace=2 border=0></A></TD>
+          <TD class=onThisPage><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#XSLTsection132121120120">Knowledge 
+            Base Articles on EFS </A></TD></TR></TBODY></TABLE><A 
+      name=XSLTsection122121120120></A>
+      <H2>Introduction </H2>
+      <P>Microsoft® Windows® XP and Windows Server 2003 provide significant 
+      advancements in data recovery and protection and private key recovery. 
+      Microsoft Windows 2000 introduced the capability for data protection and 
+      protected data recovery with the implementation of Encrypting File System 
+      (EFS), and this capability has been enhanced in Windows XP and Windows 
+      Server 2003. </P>
+      <P>EFS—in Windows 2000, Windows XP and Windows Server 2003—supports the 
+      use of data recovery agents (DRA) to decrypt files that have been 
+      encrypted by other users. </P>
+      <P>This article is intended to assist system architects and administrators 
+      in developing best practices for creating data recovery and data 
+      protection strategies using Windows XP and Windows Server 2003. </P>
+      <P>In addition to explaining strategies for data recovery and data 
+      protection in Windows XP, this article includes many step-by-step examples 
+      that illustrate how to set up the data recovery and data protection 
+      features you'll want to use when deploying a Windows XP data recovery and 
+      protection solution. </P>
+      <P>The main topics discussed include: </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>EFS Enhancements in Windows XP and Windows Server 2003 </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Data Recovery Overview </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Data Recovery Using EFS </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Data Recovery—Best Practices </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Data Protection—Best Practices </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Data Recovery Versus Key Recovery </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Troubleshooting </P></TD></TR></TBODY></TABLE>
+      <P><B>Note </B>EFS is not available in Windows XP Home Edition. </P>
+      <DIV style="MARGIN-TOP: 3px; MARGIN-BOTTOM: 10px"><A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top"><IMG 
+      height=9 alt="Top of page" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_up.gif" 
+      width=7 border=0></A><A class=topOfPage 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top">Top 
+      of page</A></DIV><A name=XSLTsection123121120120></A>
+      <H2>EFS Enhancements in Windows XP and Windows Server 2003 </H2>
+      <P>The increased functionality of EFS has significantly enhanced the power 
+      of the Windows XP Professional client. Windows XP Professional now 
+      provides additional flexibility for corporate users when deploying 
+      security solutions based on encrypted data files and folders. These new 
+      features include: </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Full support for revocation checking on certificates used when 
+            sharing encrypted files </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Support for EFS with Windows Server 2003 clusters </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Alternate color support (green) for encrypted files to easily 
+            locate and verify protected files </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Support for encrypted offline folders in Windows XP </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Multi-user support for encrypted files in the shell user 
+            interface (UI) </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Support for Microsoft Enhanced and Strong cryptographic service 
+            providers (CSPs) </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Additional support for enhanced algorithm options and strengths 
+            </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>End-to-end encryption using EFS over WebDAV </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Enhanced recovery policy flexibility </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Performance and reliability enhancements </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Additional security features for protecting EFS data 
+        </P></TD></TR></TBODY></TABLE>
+      <P>Read the article What's New in Security for Windows XP to learn more 
+      about EFS enhancements in Windows XP— <A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/evaluate/xpsec.mspx">http://www.microsoft.com/technet/prodtechnol/winxppro/evaluate/xpsec.mspx</A>. 
+      </P>
+      <DIV style="MARGIN-TOP: 3px; MARGIN-BOTTOM: 10px"><A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top"><IMG 
+      height=9 alt="Top of page" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_up.gif" 
+      width=7 border=0></A><A class=topOfPage 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top">Top 
+      of page</A></DIV><A name=XSLTsection124121120120></A>
+      <H2>Data Recovery Overview </H2>
+      <P>Data recovery is a process by which individual data elements such as 
+      files or folders are encrypted for more than one person or entity. By 
+      encrypting for more than one person or escrow entity, multiple paths for 
+      data decryption are made available, An escrow entity may be a designated 
+      administrator within an organization to perform a data recovery role. Data 
+      recovery does not necessarily imply that private key recovery has 
+      occurred, however, key recovery may be one method to achieve data 
+      recovery. Data recovery can be achieved without private key recovery in 
+      the Windows XP operating system. </P>
+      <P>Both Secure Multi-purpose Internet Mail Extensions (S/MIME) and EFS use 
+      symmetrically encrypted data blocks, with the symmetric key being 
+      protected by one or more public keys of a public/private key pair. In this 
+      scenario, the symmetric key may be protected (encrypted) with more than 
+      one user, and therefore more than one public key. </P>
+      <P>Data recovery can occur through a second user decrypting the data. In 
+      the case of EFS, files can be opened and data recovered through the use of 
+      a data recovery agent (DRA) as shown in Figure 1 below. </P>
+      <DIV style="WIDTH: 335px"><IMG height=392 alt="Figure 1: Recovering data" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt01.gif" 
+      width=335 border=0><BR>
+      <P class=figureCaption><B>Figure 1: Recovering data </B><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt01_big.gif" 
+      target=_blank>See full-sized image. </A><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt01_BIG.gif" 
+      target=_blank>See full-sized image.</A></P>
+      <DIV class=figureRule></DIV></DIV>
+      <P>In Windows 2000, a DRA is mandatory and by default is the domain 
+      administrator for a Windows 2000 domain. Windows XP eliminates this 
+      limitation. </P>
+      <P>Data recovery is managed most effectively by using Active Directory™ 
+      and a Microsoft enterprise certification authority. Using Group Policy, 
+      Active Directory provides a mechanism to centrally configure one or more 
+      data recovery agents. These DRAs have the ability to recover user files 
+      should data recovery be necessary. </P>
+      <H3>Data Recovery and EFS </H3>
+      <P>EFS provides built-in data recovery by enforcing a recovery policy 
+      requirement. Windows 2000 mandated a requirement that a recovery policy 
+      must be in place before users can encrypt files. The <I>recovery policy 
+      </I>is a type of public key policy that provides for one or more user 
+      accounts to be designated as a DRA. A default recovery policy is 
+      automatically put in place for the domain when the administrator logs on 
+      to the system (domain controller) for the first time, making the 
+      administrator the recovery agent for the domain. Windows XP and Windows 
+      Server 2003 no longer require a recovery policy to be in effect to encrypt 
+      files. </P>
+      <P>The default recovery policy is configured locally for standalone 
+      computers. For computers that are part of an Active Directory-based 
+      domain, the recovery policy is configured at the site, domain, 
+      organizational unit (OU), or individual computer level, and applies to all 
+      Windows 2000- and Windows XP-based computers within the defined scope of 
+      influence. Recovery certificates can be issued by a certification 
+      authority (CA) and managed using the Microsoft Management Console (MMC) 
+      Certificates snap-in. </P>
+      <P>In a network environment, the domain administrator controls how EFS is 
+      implemented in the recovery policy for all users and computers in the 
+      scope of influence. In a default Windows 2000 or Windows Server 2003 
+      installation, when the first domain controller is set up, the domain 
+      administrator is the specified recovery agent for the domain. The way the 
+      domain administrator configures the recovery policy determines how EFS is 
+      implemented for users on their local machines. To change the recovery 
+      policy for the domain, the domain administrator logs on to the first 
+      domain controller. If a machine is a stand-alone (not joined to a domain), 
+      the expiration period of a self-issued administrator account DRA 
+      certificate is 100 years. If a machine is joined to a domain, the default 
+      DRA certificate issued to the domain administrator has an expiration 
+      period of three years. </P>
+      <P>Administrators can define one of three types of policies: </P>
+      <P><B>Recovery agent policy </B>. When an administrator adds one or more 
+      recovery agents, a recovery-agent policy is in effect. These agents are 
+      responsible for recovering any encrypted data within their scope of 
+      administration. This is the most common type of recovery policy. </P>
+      <P><B>Empty recovery policy </B>. When an administrator deletes all 
+      recovery agents and their public-key certificates, an empty recovery 
+      policy is in effect. An empty recovery policy means that no recovery agent 
+      exists, and if the client operating system is Windows 2000, EFS is 
+      disabled in this configuration. The Windows XP client allows EFS to 
+      operate with an empty DRA policy. </P>
+      <P><B>No recovery policy </B>. When an administrator deletes the private 
+      keys associated with a given recovery policy, a no-recovery policy is in 
+      effect. Because no private key is available, there is no way to use a 
+      recovery agent and recovery will not be possible. This would be useful for 
+      organizations with a mixed environment of Windows 2000 and Windows XP 
+      clients where no data recovery is desired. </P>
+      <P>Although the domain administrator is the default DRA in an Active 
+      Directory environment, this capability can be delegated or assigned to one 
+      or more users. This is discussed in greater detail later in this article. 
+      </P>
+      <P><B>Data Recovery on Standalone Machines </B></P>
+      <P>Windows XP no longer creates a default DRA on newly installed machines 
+      in a workgroup or in a domain. This effectively prevents previous offline 
+      attacks against the administrator account. If a machine is joined to a 
+      domain, all users, including local users, inherit the recovery policy form 
+      the domain. For workgroup machines, a DRA must be created manually by a 
+      user and installed. To manually create a DRA, the cipher.exe utility must 
+      be used. </P><PRE class=codeSample>CIPHER /R:filename  
+ /R  Generates a PFX and a CER file with a self-signed EFS recovery  
+    certificate in them.  
+ filename A filename without extensions  
+</PRE>
+      <P>This command will generate filename.PFX (for data recovery) and 
+      filename.CER (for use in the policy). The certificate is generated in 
+      memory and deleted when the files are generated. Once the keys have been 
+      generated the certificate should be imported into the local policy and the 
+      private keys stored in a secure location. </P>
+      <DIV style="MARGIN-TOP: 3px; MARGIN-BOTTOM: 10px"><A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top"><IMG 
+      height=9 alt="Top of page" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_up.gif" 
+      width=7 border=0></A><A class=topOfPage 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top">Top 
+      of page</A></DIV><A name=XSLTsection125121120120></A>
+      <H2>Data Recovery Using EFS </H2>
+      <P>This section discusses and illustrates the steps required for using EFS 
+      file sharing. </P>
+      <H3>EFS File Sharing </H3>
+      <P>Support for the use of groups on encrypted files is not provided by 
+      EFS. Also, support for multiple users on folders is not provided in either 
+      Windows 2000 or Windows XP. However, in Windows XP, EFS does support file 
+      sharing between multiple users on a single file. </P>
+      <P>The use of EFS file sharing in Windows XP provides another opportunity 
+      for data recovery by adding additional users to an encrypted file. 
+      Although the use of additional users cannot be enforced through policy or 
+      other means, it is a useful and easy method for enabling recovery of 
+      encrypted files by multiple users without actually using groups, and 
+      without sharing private keys between users. </P>
+      <P>Once a file has been initially encrypted, file sharing is enabled 
+      through a new button in the user interface. A file must be encrypted first 
+      and then saved before additional users may be added. After selecting the 
+      <B>Advanced Properties </B>of an encrypted file, a user may be added by 
+      selecting the <B>Details </B>button. Individual users may add other users 
+      (not groups) from the local machine or from the Active Directory, provided 
+      the user has a valid certificate for EFS. </P>
+      <P><B>Enabling EFS File Sharing </B></P>
+      <P>Sharing encrypted files using EFS has been supported since Windows 2000 
+      through Win32 application program interfaces (API), but EFS has not been 
+      exposed in the Windows Explorer user interface until the development of 
+      the Windows XP Professional client. </P>
+      <P><B>To encrypt a file for multiple users </B></P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Open Windows Explorer and select the file you want to encrypt 
+          </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Right-click the chosen file and select <B>Properties </B>from the 
+            context menu. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>Select the <B>Advanced </B>button to enable EFS. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>4.</P></TD>
+          <TD>
+            <P>Encrypt the file by selecting the <B>Encrypt contents to secure 
+            data </B>check box as shown in Figure 2 below. Click OK. </P>
+            <DIV style="WIDTH: 335px"><IMG height=271 
+            alt="Figure 2: Encrypting contents to secure data" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt02.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 2: Encrypting contents to secure 
+            data </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt02_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt02_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV>
+            <P><B>Note </B>A file cannot be both compressed and encrypted at the 
+            same time. </P>
+            <P>If this is the first time this file or folder has been encrypted, 
+            a dialog box will appear asking if you would like to encrypt the 
+            file only or the folder. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>5.</P></TD>
+          <TD>
+            <P>Select the appropriate choice and click OK. This will return you 
+            to the original dialog box. </P>
+            <P><B>Note </B>The file is not encrypted until you click <B>OK </B>. 
+            Also, additional users may not be added until the file has been 
+            encrypted by the first user. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>6.</P></TD>
+          <TD>
+            <P>Click OK to encrypt the file. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>7.</P></TD>
+          <TD>
+            <P>Open the file properties again through the <B>Advanced 
+            </B>properties button and then select the <B>Details </B>button to 
+            add additional users. Once the Details dialog box is open, the add 
+            user option will be displayed. </P></TD></TR></TBODY></TABLE>
+      <P><B>Note </B>Additional information is available in the Encryption 
+      Details dialog box which may be useful for troubleshooting purposes. </P>
+      <P><B>To add users </B></P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Click the <B>Add </B>button as shown in Figure 3 below. </P>
+            <DIV style="WIDTH: 335px"><IMG height=341 
+            alt="Figure 3: Adding users from Windows XP" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt03.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 3: Adding users from Windows XP 
+            </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt03_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt03_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV>
+            <P>A new dialog box will be presented showing the existing users and 
+            certificates that are cached in the "Other People" and "Trusted 
+            People" certificate stores of the local machine. EFS generated 
+            certificates (self-signed certificates) will be cached in the local 
+            machine Trusted People Store. Certificates enrolled manually or 
+            automatically through auto-enrollment for the user will be cached in 
+            the local machine Other People store. It will also allow new users 
+            to be added from the Active Directory by clicking the <B>Find User 
+            </B>button. </P>
+            <P><B>Note </B>A user must have a valid EFS certificate in the 
+            Active Directory to be added. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Click the <B>Find User </B>button to find new users as shown in 
+            Figure 4 below. </P>
+            <DIV style="WIDTH: 335px"><IMG height=226 
+            alt="Figure 4: Finding new users from Active Directory" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt04.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 4: Finding new users from Active 
+            Directory </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt04_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt04_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV>
+            <P>The standard object picker dialog box will be displayed and a 
+            search will be conducted. </P>
+            <P>A dialog box will display users that hold valid EFS certificates 
+            in the Active Directory based on your search criteria. If no valid 
+            certificate is found for the given user, the dialog box shown below 
+            in Figure 5 will be displayed: </P>
+            <DIV style="WIDTH: 335px"><IMG height=112 
+            alt="Figure 5: Finding user search results" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt05.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 5: Finding user search results 
+            </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt05_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt05_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV>
+            <P>If valid certificates exist in the <B>userCertificate 
+            </B>attribute of the user object in the directory, they will be 
+            displayed in the certificate selection dialog box shown below in 
+            Figure 6. This feature will work best when a user has a roaming user 
+            profile and only one EFS certificate stored on their user account in 
+            Active Directory. If roaming user profiles are not used, multiple 
+            certificates may be available on the user account and subsequently, 
+            not available when encrypting files on some servers. Note that 
+            machine certificates (denoted by a machine name with a $ extension) 
+            may be displayed in this UI if encrypted offline folders is in 
+            effect on the local machine. </P>
+            <DIV style="WIDTH: 335px"><IMG height=223 
+            alt="Figure 6: List of user certificates" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt06.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 6: List of user certificates 
+            </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt06_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt06_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV>
+            <P><B>Revocation Checking </B></P>
+            <P>Windows XP and Windows Server 2003 now performs revocation 
+            checking on all certificates for other users when they're added to 
+            an encrypted file. For performance reasons, users that hold a 
+            private key and recovery agent certificates are not checked for 
+            revocation, they are only verified for time validity. However, user 
+            certificates that do not contain a CDP (Certificate Revocation List 
+            Distribution Point) extension (such as those from some 3 <SUP>rd 
+            </SUP>party CAs) will not be validated for revocation status when 
+            added to a file. If the user does not chain to a trusted root CA 
+            certificate, or the certificate is not installed in the Trusted 
+            People certificate store, the user will be warned before adding the 
+            certificate. If the revocation status check on a certificate fails, 
+            the messages shown in Figure 7 below will be displayed and the 
+            certificate will not be used. </P>
+            <P><IMG height=106 alt=crypt07 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt07.gif" 
+            width=160 border=0></P>
+            <P>or </P>
+            <DIV style="WIDTH: 282px"><IMG height=106 
+            alt="Figure 7: Failed check of certificate revocation status" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt08.gif" 
+            width=282 border=0><BR>
+            <P class=figureCaption><B>Figure 7: Failed check of certificate 
+            revocation status </B></P>
+            <DIV class=figureRule></DIV></DIV>
+            <P>If the user selects to add a certificate that does not chain to a 
+            trusted root certificate authority, it will not be added: </P>
+            <P>If the user selects to add a self-signed cert that was installed 
+            by another user on the same machine, the user will be allowed to add 
+            it if they choose "Yes": </P>
+            <DIV style="WIDTH: 335px"><IMG height=66 alt=crypt09 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt09.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt09_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt09_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV>
+            <P>If the revocation status and chain building completed 
+            successfully, the user will be added to the dialog box and the file 
+            updated as shown in Figure 8 below. For more information on 
+            certificate status and chain building, refer to the following 
+            whitepaper: <A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/support/tshtcrl.mspx">http://www.microsoft.com/technet/prodtechnol/winxppro/support/tshtcrl.mspx</A></P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>Click <B>OK </B>to register the change and continue. </P>
+            <DIV style="WIDTH: 335px"><IMG height=339 
+            alt="Figure 8: Successfully adding a new user" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt10.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 8: Successfully adding a new user 
+            </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt10_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt10_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV></TD></TR></TBODY></TABLE>
+      <P><B>Note </B>Any user that can decrypt a file can also remove other 
+      users if the user doing the decrypting also has write permission. <B>Note 
+      </B>EFS has a limit of 256K in the file header for the EFS metadata. This 
+      limits the number of individual entries for file sharing that may be 
+      added. On average, a maximum of 800 individual users may be added to an 
+      encrypted file. </P>
+      <P><B>Changes in Windows Server 2003 </B></P>
+      <P>Several enhancements in the user interface with Windows Server 2003 are 
+      available that do not appear in Windows XP or Windows 2000. Windows Server 
+      2003 enables users to backup their EFS key(s) directly from the 
+      command-line or the file details property page, as show in the following 
+      illustration, by clicking on the <B>Backup Keys </B>button: </P>
+      <DIV style="WIDTH: 335px"><IMG height=338 alt=crypt11 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt11.gif" 
+      width=335 border=0><BR>
+      <P class=figureCaption><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt11_big.gif" 
+      target=_blank>See full-sized image. </A><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt11_BIG.gif" 
+      target=_blank>See full-sized image.</A></P>
+      <DIV class=figureRule></DIV></DIV>
+      <P>To backup EFS key(s) from the command-line, the cipher.exe utility may 
+      be used: </P><PRE class=codeSample>CIPHER /X[:efsfile] [filename]  
+/X    Backup EFS certificate and keys into file filename. If efsfile is  
+     provided, the current user's certificate(s) used to encrypt the  
+     file will be backed up. Otherwise, the user's current EFS  
+     certificate and keys will be backed up.  
+Filename: A filename without extensions.  
+Efsfile:  An encrypted file path.  
+</PRE>
+      <P><B>To view the certificate for information </B></P>
+      <P>You can select a user certificate, and view the certificate for 
+      information to make your administrative decision. To view a certificate, 
+      as shown in Figure 6 above, complete the following steps: </P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Highlight the certificate in the dialog box and click the <B>View 
+            Certificate </B>button. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Click <B>OK </B>to close this dialog box when finished. You will 
+            be returned to the previous dialog box within which you can choose 
+            the appropriate user to be added to the encrypted file. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>Highlight the selected user certificate that you want to use and 
+            click OK </P></TD></TR></TBODY></TABLE>
+      <P><B>Copying, Moving and Saving Encrypted Files </B></P>
+      <P>Because of the unique nature of encrypted files, different results can 
+      occur when moving or copying encrypted files between locations. For 
+      example, when copying an encrypted file from a local machine to a server 
+      on the network, different results of the copy operation will occur 
+      depending on the operating system being used on the server. In general, 
+      copying a file will inherit the EFS properties of the target, but a move 
+      operation will not inherit the EFS properties of the target folder. </P>
+      <P><B>When copying an encrypted file: </B></P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If using Windows 2000 and the target server is running Microsoft® 
+            Windows NT Server 4.0, the file will be silently decrypted and 
+            copied to the server. If using Windows XP or Windows Server 2003, 
+            the user will be warned and prompted to allow the decryption 
+            operation. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If the target server is running Windows 2000 or Windows Server 
+            2003, and the machine account of the server is trusted for 
+            delegation in the Active Directory, the file will be silently 
+            decrypted and copied to the server where it will be re-encrypted 
+            using a local profile and encryption key. </P>
+            <P><B>Note </B>The file is transmitted on the network between the 
+            client and the server in an unprotected format. If this file 
+            contains confidential information, care should be given to ensure 
+            that the network connection also provides secure transmission of the 
+            data. Such network data protection might include IP Security 
+            (IPSec). </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If the target server is running Windows 2000 or Windows Server 
+            2003 and the machine account of the server is not trusted for 
+            delegation in the Active Directory, or the server is in a workgroup 
+            or a Windows NT 4.0 domain, the file will not be copied and the user 
+            will receive an "access denied" error message. 
+      </P></TD></TR></TBODY></TABLE>
+      <P>The "access denied" error message is returned to applications from the 
+      NTFS file system in order to ensure compatibility with existing 
+      applications. The use of an alternate or more descriptive error message 
+      would cause many applications to fail or behave erratically. </P>
+      <P>The Windows XP Professional client contains some enhancements in the 
+      area of copying encrypted files. Both the shell interface and the 
+      command-line now support an option to allow or disallow file decryption. 
+      When an encrypted file is copied to a target location that does not allow 
+      remote encryption, the user will be prompted with a dialog box that allows 
+      a choice of whether or not to decrypt the file. </P>
+      <P><B>The command-line tools </B>, XCOPY and COPY, allow the same behavior 
+      through a special parameter switch to allow decryption on the copy 
+      operation. </P>
+      <P>C:\&gt;copy /? (Copies one or more files to another location.) </P><PRE class=codeSample>COPY [/D] [/V] [/N] [/Y | /-Y] [/Z] [/A | /B ] source [/A | /B]  
+[+ source [/A | /B] [+ ...]] [destination [/A | /B]]  
+source    
+</PRE>
+      <P>(Specifies the file or files to be copied.) </P>
+      <P><SPAN class=codeSample>/D </SPAN>(Allows the destination file to be 
+      created decrypted.) </P>
+      <P><B>Note </B>: This will allow a file to be created in plain text on the 
+      destination location/server if remote encryption is not supported on the 
+      target server. </P>
+      <P>C:\&gt;xcopy /? (Copies files and directory trees.) </P><PRE class=codeSample>XCOPY source [destination] [/A | /M] [/D[:date]] [/P] [/S [/E]] [/V] [/W]  
+       [/C] [/I] [/Q] [/F] [/L] [/G] [/H] [/R] [/T] [/U]  
+       [/K] [/N] [/O] [/X] [/Y] [/-Y] [/Z]  
+       [/EXCLUDE:file1[+file2][+file3]...]  
+source    
+</PRE>
+      <P>(Specifies the files to copy.) </P><PRE class=codeSample>destination (Specifies the location and/or name of new files.)  
+</PRE>
+      <P><SPAN class=codeSample>/G </SPAN>(Allows the copying of encrypted files 
+      to a destination that does not support encryption.) </P>
+      <P><B>Note </B>Windows Server 2003 and Windows XP Service Pack allow for a 
+      registry setting that will allow files to be decrypted silently by 
+      applications or by using the command-line without the additional 
+      command-line parameters. To set this option create the following registry 
+      DWORD value: </P>
+      <P>HKLM\Software\Policies\Microsoft\Windows\System\ </P>
+      <P>DWORD Name: CopyFileAllowDecryptedRemoteDestination </P>
+      <P>Value: 1 </P>
+      <P><B>Saving Files with EFS File Sharing </B></P>
+      <P>When a file has been encrypted for multiple users, an application must 
+      call a specific API to ensure that the encryption data (certificates) for 
+      the additional users is not lost when the file is opened, modified and 
+      saved in its native application file format. Native documents opened with 
+      Microsoft Office XP will retain the multi-user EFS status while other 
+      applications may remove the additional users that were added to the file. 
+      Consult the manufacturer of your specific application for more details 
+      about its interoperability with EFS. </P>
+      <H3>System Folders and Files </H3>
+      <P>The operating system also prevents encryption of system folders, files 
+      and locations in the <SPAN class=codeSample>%SYSTEMROOT%\... </SPAN>path. 
+      When a user attempts to encrypt a system file, or attempts to copy an 
+      encrypted file into the system path, the user will receive an "access 
+      denied" message. </P>
+      <H3>Certificate Caching </H3>
+      <P>Once EFS uses a certificate, it is cached on the local machine. This 
+      eliminates the need for looking up users in Active Directory every time a 
+      new user is added to an encrypted file. Certificates that are part of a 
+      certificate chain, and self-signed certificates, can be used and cached. 
+      When a user certificate that is part of a certificate chain is added to an 
+      encrypted file, the certificate will be cached in the current user's 
+      "Other People" certificate store as shown in Figure 9 below. </P>
+      <DIV style="WIDTH: 335px"><IMG height=155 
+      alt="Figure 9: Caching User certificate in 'Other People' certificate store" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt12.gif" 
+      width=335 border=0><BR>
+      <P class=figureCaption><B>Figure 9: Caching User certificate in "Other 
+      People" certificate store </B><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt12_big.gif" 
+      target=_blank>See full-sized image. </A><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt12_BIG.gif" 
+      target=_blank>See full-sized image.</A></P>
+      <DIV class=figureRule></DIV></DIV>
+      <P>Certificates for other people that are self-signed, such as those 
+      generated automatically by EFS when no certification authority is 
+      available, are cached in the "Trusted People" certificate store of the 
+      current user as shown in Figure 10 below: </P>
+      <DIV style="WIDTH: 335px"><IMG height=156 
+      alt="Figure 10: Caching user certificate in the 'Trusted People' certificate store" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt13.gif" 
+      width=335 border=0><BR>
+      <P class=figureCaption><B>Figure 10: Caching user certificate in the 
+      "Trusted People" certificate store </B><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt13_big.gif" 
+      target=_blank>See full-sized image. </A><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt13_BIG.gif" 
+      target=_blank>See full-sized image.</A></P>
+      <DIV class=figureRule></DIV></DIV>
+      <P>When a certificate is added to the "Trusted People" store, the user is 
+      warned that the certificate will be explicitly trusted and asks the user 
+      to verify the action. Once a certificate is added to the Trusted People 
+      store, no certificate status checking will be performed with the exception 
+      of time validity. The Microsoft Outlook® 2002 client may also use the 
+      "Trusted People" CryptoAPI store for storage of individual certificate 
+      trust decisions. </P>
+      <P><B>Note </B>Users that hold a private key on the local machine are also 
+      added to the "Trusted People" store, in addition to the "Other People" 
+      store. This enhances the performance of local encryption on the machine. 
+      </P>
+      <H3>EFS Recovery Policy Procedures </H3>
+      <P>Some of the most common procedures in relation to EFS and data recovery 
+      are outlined in the following sections. </P>
+      <P><B>Removing an Existing Recovery Policy </B></P>
+      <P>It is possible that an organization may implement a data recovery 
+      policy initially, and at a later date choose to remove or eliminate that 
+      recovery policy. When a recovery policy has been removed from a domain, no 
+      new files may be encrypted after the group policy on Windows 2000 machines 
+      has been updated. Windows XP and Windows Server 2003 computers will be 
+      unaffected. Users will still be able to open existing encrypted files, but 
+      they will not be able to update or re-encrypt those files. Existing 
+      encrypted files will not be decrypted until they are accessed and updated 
+      by a user that has a private key to decrypt those files. </P>
+      <P><B>Changing the Recovery Policy for a Domain </B></P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Open the Active Directory MMC snap-in—Users and Computers for 
+            Windows Server 2003. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Right-click the domain whose recovery policy you want to change, 
+            and then click Properties. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>Right-click the recovery policy you want to change, and then 
+            click Edit. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>4.</P></TD>
+          <TD>
+            <P>In the console tree, click Encrypting File System. Click through 
+            the following path: </P>
+            <TABLE cellSpacing=0 cellPadding=0 border=0>
+              <TBODY>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Computer configuration </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Windows settings </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Public Key Policies within Security Settings </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Encrypted Data Recovery Agents 
+        </P></TD></TR></TBODY></TABLE></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>5.</P></TD>
+          <TD>
+            <P>Right-click in the details pane and select <B>Add Data Recovery 
+            Agent </B>or <B>Create Data Recovery Agent </B>. 
+      </P></TD></TR></TBODY></TABLE>
+      <P><B>Important </B>Before changing the recovery policy in any way, you 
+      should first back up the recovery keys to a floppy disk. <B>Note </B>You 
+      must be logged on as an administrator of the domain or a user that has 
+      rights to update group policies in the domain or OU selected. If your 
+      computer is connected to a network, network policy settings may also 
+      prevent you from completing this procedure. </P>
+      <P><B>Determining If EFS is Being Used on a Machine </B></P>
+      <P>Some organizations may find it useful to see if users are using EFS on 
+      machines in the domain. Although there is no way to determine if EFS is 
+      being currently used, several registry keys may be examined to determine 
+      if EFS has ever been used by the user on the machine. </P>
+      <P>If the machine is a Windows 2000 machine, the following registry key 
+      can be examined to see if a certificate hash exists: </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><B>HKCU\Software\Microsoft\Windows 
+            NT\CurrentVersion\EFS\CurrentKeys\CertificateHash 
+        </B></P></TD></TR></TBODY></TABLE>
+      <P>If the machine is running Windows XP, the following registry keys may 
+      be examined: </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><B>HKCU\Software\Microsoft\Windows 
+            NT\CurrentVersion\EFS\CurrentKeys\CertificateHash </B></P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><B>HKCU\Software\Microsoft\Windows 
+            NT\CurrentVersion\EFS\CurrentKeys\Flag </B></P></TD></TR></TBODY></TABLE>
+      <H3>Disabling EFS </H3>
+      <P>Disabling EFS is now possible using Windows XP if you want to block 
+      certain computers from allowing users within a specific domain or OU in 
+      the Active Directory from encrypting data. In a domain environment, EFS 
+      may be disabled on computers by using Group Policy. </P>
+      <P><B>To set Group Policy for EFS </B></P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Click through the following path in the Group Policy MMC snap-in: 
+            </P>
+            <TABLE cellSpacing=0 cellPadding=0 border=0>
+              <TBODY>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Computer configuration </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Windows settings </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Security settings </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Public Key Policies </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Encrypting File System </P></TD></TR></TBODY></TABLE></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Select <B>Properties </B></P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>Remove the check from the check box to disable EFS as shown in 
+            Figure 11 below. </P>
+            <DIV style="WIDTH: 335px"><IMG height=368 
+            alt="Figure 11: Disabling EFS using Group Policy" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt15.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 11: Disabling EFS using Group 
+            Policy </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt15_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt15_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV></TD></TR></TBODY></TABLE>
+      <P>Group Policy sets a registry key which is checked by EFS during user 
+      operations. The key is: </P>
+      <P><B>HKLM\SOFTWARE\Policies\Microsoft\WindowsNT\CurrentVersion\EFS\EfsConfiguration 
+      </B></P>
+      <P>In the case of local machines that are not members of a domain, local 
+      policy is not available for disabling EFS. However, a different registry 
+      key may be set to disable EFS. If the key is set to a DWORD value of 0x01, 
+      EFS will be disabled. Registry key: </P>
+      <P><B>HKLM\SOFTWARE\Microsoft\WindowsNT\CurrentVersion\EFS\EfsConfiguration 
+      </B></P>
+      <H3>Performing Data Recovery </H3>
+      <P>Data Recovery is performed in the same manner as file encryption. The 
+      only difference is that data recovery implies that a person other than the 
+      original user is decrypting the files. Since all files should have at 
+      least one user, and one DRA who can decrypt a file, no special process is 
+      required to recover a file that has been encrypted by another user. </P>
+      <P><B>To recover a file </B>for a user that has left the organization, 
+      lost their private keys, corrupted private keys, etc., the DRA selects the 
+      files in question and opens them normally. The files, once opened, will be 
+      in clear form and can be saved in a non-encrypted format. </P>
+      <P><B>Note </B>The DRA must have the private key of the DRA certificate to 
+      perform recovery locally. </P>
+      <P><B>A DRA may also remove encryption </B>without first opening the files 
+      by selecting the files in question, selecting the file properties, 
+      choosing the <B>Advanced </B>button, and clearing the <B>Encrypt contents 
+      to secure data </B>checkbox. After clicking <B>OK </B>and closing the file 
+      properties, the file will be decrypted. These methods are available on 
+      Windows 2000, Windows XP and Windows Server 2003 computers. </P>
+      <P><B>Note </B>A DRA must also have the write permission to decrypt a file 
+      in addition to holding the appropriate recovery private key. </P>
+      <H3>Importing and Exporting Data Recovery Agent Keys </H3>
+      <P>The following steps and illustrations outline the process for importing 
+      and exporting DRA keys. </P>
+      <P><B>Exporting Keys </B></P>
+      <P>Perform the following steps to export the certificate and private key 
+      of the default domain DRA: </P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Log on to the domain with the administrator account on the first 
+            domain controller in the domain. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Select <B>Run </B>from the Start menu. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>Type <B>mmc.exe </B>and press <B>Enter </B>. An empty MMC shell 
+            starts up. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>4.</P></TD>
+          <TD>
+            <P>Select the Console menu, and then select <B>Add/Remove Snap-In 
+            </B>. A dialog box appears with a list of all the snap-ins that have 
+            been added to this MMC shell. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>5.</P></TD>
+          <TD>
+            <P>Click the <B>Add </B>button. A list of all the registered 
+            snap-ins on the current machine appears. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>6.</P></TD>
+          <TD>
+            <P>Double-click on the <B>Certificates </B>snap-in. Choose <B>My 
+            User Account </B>then click the <B>Finish </B>button. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>7.</P></TD>
+          <TD>
+            <P>Click the <B>Close </B>button on the Add Standalone Snap-In 
+            dialog box, then click <B>OK </B>on the Add/Remove Snap-in dialog 
+            box. The MMC now contains the personal certificate store for 
+            Administrator. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>8.</P></TD>
+          <TD>
+            <P>Expand the tree view of the certificate store. Click through 
+            <B>Certificates </B>, <B>Current User </B>, <B>Personal </B>, and 
+            then <B>Certificates </B>as shown in Figure 12 below . When clicking 
+            on the Certificates folder on the left, the right-hand pane will 
+            display a list of all the certificates for the administrator 
+            account. By default, two certificates will most likely be in the 
+            store. </P>
+            <DIV style="WIDTH: 335px"><IMG height=153 
+            alt="Figure 12: Working with the file recovery certificate" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt16.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 12: Working with the file recovery 
+            certificate </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt16_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt16_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>9.</P></TD>
+          <TD>
+            <P>Right-click on the certificate intended for file recovery. This 
+            default domain DRA certificate should have a 3-year lifetime. 
+        </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>10.</P></TD>
+          <TD>
+            <P>After right-clicking on the file recovery certificate, choose 
+            <B>All Tasks </B>and then <B>Export </B>from the context menu. A 
+            wizard will guide the export process. </P>
+            <P><B>Important </B>It's critical that you choose the correct key 
+            during the export process, because once the export process is 
+            complete the original private key and certificate will be deleted 
+            from the computer. If it cannot be restored to the computer, then 
+            file recovery will not be possible using that DRA certificate. 
+          </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>11.</P></TD>
+          <TD>
+            <P>Choose <B>Yes, export the private key </B>as shown in Figure 13 
+            below and then click <B>Next </B>. </P>
+            <DIV style="WIDTH: 335px"><IMG height=258 
+            alt="Figure 13: Exporting the private key" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt17.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 13: Exporting the private key 
+            </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt17_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt17_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV>
+            <P><B>Important </B>It is important to ensure that the "Yes, export 
+            the private key" radio button is selected in the wizard to guarantee 
+            that the private key is removed from the computer when the export is 
+            complete. </P></TD></TR></TBODY></TABLE>
+      <P>When exporting a private key, the *.PFX file format is used. The *.PFX 
+      file format is based on the PKCS #12 standard which is used to specify a 
+      portable format for storing or transporting a user's private keys, 
+      certificates, miscellaneous secrets, etc. For additional information, 
+      refer to the PKCS #12 standard listed in the Related Links section of this 
+      document. </P>
+      <P>As a best practice, the private key should be deleted from the system 
+      when a successful export is complete. Strong private key protection should 
+      also be used as an extra level of security on the private key. </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Check the appropriate check boxes as shown in Figure 14 below and 
+            click <B>Next </B>. </P>
+            <DIV style="WIDTH: 335px"><IMG height=259 
+            alt="Figure 14: Choosing a file format" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt19.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 14: Choosing a file format 
+            </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt19_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt19_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV></TD></TR></TBODY></TABLE>
+      <P>The *.PFX file format (PKCS #12) allows a password to protect the 
+      private key stored in the file. Choose a strong password and click <B>Next 
+      </B>. </P>
+      <P>The last step is to save the actual *.PFX file. The certificate and 
+      private key can be exported to any writeable device, including a network 
+      drive or floppy. After typing or browsing for a file name and path, click 
+      <B>Next </B>. </P>
+      <P>Once the *.PFX file and private key have been exported, the file should 
+      be secured on stable removable media in a secure location in accordance 
+      with the organization's security guidelines and practices. For example, an 
+      organization may preserve the *.PFX file on one or more CD-ROMs that are 
+      stored in a safety deposit box, vault, etc. that has strict physical 
+      access controls. If the file and associated private key are lost, it will 
+      be impossible to decrypt any existing files that have used that specific 
+      DRA certificate as the data recovery agent. </P>
+      <P><B>Importing Keys </B></P>
+      <P>Importing keys is a much simpler step than exporting. To import a key 
+      stored as a PKCS #12 formatted file (*.PFX file), double-click on the file 
+      to launch the Certificate Import Wizard. Otherwise complete the following 
+      steps: </P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Log on to the workstation with a valid account. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Select <B>Run </B>from the Start menu. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>Type in <B>mmc.exe </B>and press <B>Enter </B>. An empty MMC 
+            shell starts up. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>4.</P></TD>
+          <TD>
+            <P>Select the <B>Console </B>menu, and then select <B>Add/Remove 
+            Snap-In </B>. A dialog box appears with a list of all the snap-ins 
+            that have been added to this MMC shell. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>5.</P></TD>
+          <TD>
+            <P>Click the <B>Add </B>button. A list of all the registered 
+            snap-ins on the current machine appears. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>6.</P></TD>
+          <TD>
+            <P>Double-click on the <B>Certificates </B>snap-in. Choose <B>My 
+            User Account </B>then click the <B>Finish </B>button. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>7.</P></TD>
+          <TD>
+            <P>Click the <B>Close </B>button on the Add Standalone Snap-In 
+            dialog box, then click <B>OK </B>on the Add/Remove Snap-in dialog 
+            box. The MMC now contains the personal certificate store for 
+            Administrator. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>8.</P></TD>
+          <TD>
+            <P>Expand the tree view of the certificate store. Click 
+            <B>Certificates </B>, <B>Current User </B>, <B>Personal </B>, and 
+            then <B>Certificates </B>. Right-click on the folder and choose 
+            <B>All Tasks </B>, then <B>Import </B>. The Certificate Import 
+            Wizard will launch. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>9.</P></TD>
+          <TD>
+            <P>Click <B>Next </B>. </P>
+            <P>The wizard will prompt for a file and path location for the file 
+            as shown if Figure 15 below. </P>
+            <DIV style="WIDTH: 335px"><IMG height=259 
+            alt="Figure 15: Prompting for file and path location" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt20.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 15: Prompting for file and path 
+            location </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt20_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt20_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>10.</P></TD>
+          <TD>
+            <P>Type in the password for the file being imported if it is a PKCS 
+            #12 file. </P>
+            <P><B>Note </B>It is always a best practice to store private keys 
+            protected with a strong password. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>11.</P></TD>
+          <TD>
+            <P>If you want to export the key again later from the current 
+            machine, it is important to check the Mark this key as exportable 
+            check box. Click Next. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>12.</P></TD>
+          <TD>
+            <P>The wizard may prompt for what store the certificate and private 
+            key should be imported into. To ensure that the private key is 
+            imported into the personal store, do not use the automatic radio 
+            button. <B>Choose Place all certificates in the following store 
+            </B>, and then click <B>Next </B>. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>13.</P></TD>
+          <TD>
+            <P>Highlight the Personal store and click <B>OK </B>. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>14.</P></TD>
+          <TD>
+            <P>Click Next as shown in Figure 16 below. </P>
+            <DIV style="WIDTH: 335px"><IMG height=260 
+            alt="Figure 16: Confirming location of the certificate store" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt21.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 16: Confirming location of the 
+            certificate store </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt21_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt21_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>15.</P></TD>
+          <TD>
+            <P>Click Finish to complete the import. </P></TD></TR></TBODY></TABLE>
+      <P><B>Important </B>A domain-based account should always be used in 
+      association with a DRA . Local workstation accounts may be susceptible to 
+      physical offline attacks. </P>
+      <H3>Enabling Encrypt/Decrypt on the Windows Explorer Menu </H3>
+      <P>Some organizations may find it easier to enable EFS by placing 
+      "Encrypt" and "Decrypt" on the Microsoft Windows Explorer context menu 
+      when a file is right-clicked with the mouse. To enable this feature, under 
+      the following registry hive path, create a DWORD value: </P><PRE class=codeSample>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\  
+DWORD Name: EncryptionContextMenu  
+Value: 1  
+</PRE>
+      <P><B>Note </B>This registry value must be created and does not exist by 
+      default. </P>
+      <P>Windows Server 2003 enables the <B>Encryption Details </B>button to 
+      also be added to the Explorer menu by creating a registry file *.reg) with 
+      the following information and running the registry batch file for each 
+      user: </P><PRE class=codeSample>[HKEY_CLASSES_ROOT\*\Shell\Encrypt To User...\Command]  
+@="rundll32 efsadu.dll,AddUserToObject %1"  
+</PRE>
+      <DIV style="MARGIN-TOP: 3px; MARGIN-BOTTOM: 10px"><A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top"><IMG 
+      height=9 alt="Top of page" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_up.gif" 
+      width=7 border=0></A><A class=topOfPage 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top">Top 
+      of page</A></DIV><A name=XSLTsection126121120120></A>
+      <H2>Data Recovery—Best Practices </H2>
+      <P>In general, the best practice for organizations to follow regarding 
+      data recovery is to deploy a public key infrastructure (PKI) to issue 
+      certificates to users and data recovery agents that are issued from a 
+      certification authority (CA). The Microsoft Enterprise Certification 
+      Authority makes it easy for users to automatically get certificates for 
+      use by EFS. </P>
+      <P>Other best practices include: </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Using a certificate generated by a CA for DRAs. Certificates 
+            issued by CAs are not self-signed and can be more easily managed in 
+            terms of revocation, renewal and expiration. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Using more than one DRA per domain, and storing the actual 
+            private keys for the DRAs on a medium (floppy disk, CD-ROM, etc.) 
+            that can be secured and retrieved only when appropriate security 
+            policies and practices have been followed. DRAs may be defined at 
+            the site, domain or OU like any other Group Policy, and may be 
+            combined as an aggregate policy based on the organization of Active 
+            Directory. </P></TD></TR></TBODY></TABLE>
+      <H3>Central Recovery Workstation </H3>
+      <P>The best practice and most secure mechanism for data recovery is to use 
+      a central recovery workstation in the enterprise. This may be performed by 
+      using a backup utility to perform a raw backup of the encrypted files and 
+      then restore those files on a central recovery machine. The DRA private 
+      keys may be stored on the recovery machine or imported as necessary. This 
+      method is valuable for organizations that maintain a single DRA centrally 
+      for recovery. Maintaining a secure central recovery console ensures that 
+      the DRA private key is never exposed or compromised by machines that may 
+      have untrusted code running during the recovery process. </P>
+      <H3>EFS and Certification Authorities </H3>
+      <P>Through a Windows Server 2003 enterprise CA, users may obtain a 
+      certificate employable by EFS using one of the three following methods: 
+      </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Automatically using user certificate auto-enrollment </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>On-demand enrollment using an enterprise CA and properly 
+            configured certificate templates </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Manual enrollment by the end-user </P></TD></TR></TBODY></TABLE>
+      <P>Using an enterprise CA will ensure that users easily get certificates 
+      for use by EFS. It will also ensure a very low cost for certificate 
+      deployment compared to other technologies and methods. For more 
+      information on certificate authorities: <A 
+      href="http://www.microsoft.com/technet/security/topics/crypto/default.mspx">http://www.microsoft.com/technet/security/topics/crypto/default.mspx</A></P>
+      <P><B>Auto-enrollment </B></P>
+      <P>The easiest and most reliable method of certificate distribution for 
+      intranet users is auto-enrollment. Auto-enrollment occurs in the 
+      background and ensures that certificates will be available when users need 
+      them. </P>
+      <P><B>Key advantages of auto-enrollment include: </B></P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Auto-enrollment can also be used to combine certificate 
+            enrollment with data and key recovery methods. A version 2 
+            certificate template can be used to enroll a user automatically in 
+            the background and at the same time archive the private key. 
+        </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Auto-enrollment can also use certificate templates that require a 
+            certificate request be signed by another certificate. That is, an 
+            organization could manually (and securely) issue smart cards through 
+            a person-to-person exchange and then require that the smart card 
+            certificate be used to sign a request for an auto-enrolled 
+            certificate. This is known as "self registration authority" and is a 
+            very strong mechanism for securely issuing certificates via an 
+            automatic process. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>User store certificate management (cleanup). </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Automatic certificate renewal (revoked certificates, expired 
+            certificates, etc.). </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Automatic retrieval of pending certificate requests. 
+        </P></TD></TR></TBODY></TABLE>
+      <H3>Using Default Domain Configuration </H3>
+      <P>By default, the administrator of a domain is the default DRA in a 
+      Windows 2000 or Windows Server 2003 domain. When the administrator for a 
+      domain first logs in with that account: a self-signed certificate is 
+      generated, the private key is stored in the profile on that machine, and 
+      the default domain Group Policy contains the public key of that 
+      certificate as the default DRA for the domain. </P>
+      <H3>Lost or Expired DRA Private Keys </H3>
+      <P>Although the expiration of a DRA certificate is a minor event, the loss 
+      or corruption of the DRA's private keys can be potentially catastrophic 
+      for an organization. </P>
+      <P>An expired DRA certificate (private key) can still be used to decrypt 
+      files, however new or updated files cannot use the expired certificate 
+      (public key). When an organization has either lost the private keys of a 
+      DRA or the certificate of a DRA has expired, the best practice for an 
+      organization to follow is to immediately generate one or more new DRA 
+      certificates and update the Group Policy or Policies to reflect the new 
+      DRAs. When users encrypt new files or update existing encrypted files, the 
+      files will automatically be updated with the new DRA public keys. It may 
+      be necessary for an organization to encourage users to update all existing 
+      files to reflect the new DRA(s). </P>
+      <P>In Windows XP, the command-line utility cipher.exe has been updated 
+      with a /U parameter to update the file encryption key or recovery agent 
+      keys on all files on local drives. For example: </P><PRE class=codeSample>Cipher.exe /U  
+C:\Temp\test.txt: Encryption updated.  
+C:\My Documents\wordpad.doc: Encryption updated.  
+</PRE>
+      <P><B>Note </B>When using the default self-signed certificate in a domain 
+      without a certification authority, the lifetime of the. certificate is 99 
+      years </P>
+      <DIV style="MARGIN-TOP: 3px; MARGIN-BOTTOM: 10px"><A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top"><IMG 
+      height=9 alt="Top of page" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_up.gif" 
+      width=7 border=0></A><A class=topOfPage 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top">Top 
+      of page</A></DIV><A name=XSLTsection127121120120></A>
+      <H2>Data Protection—Best Practices </H2>
+      <P>For organizations that are concerned with protecting the data of mobile 
+      users in case of theft or loss, the following best practices should be 
+      followed: </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Physical protection of the computer is paramount. There is no 
+            technological substitute for taking every precaution to ensure the 
+            computer is not stolen or physically compromised. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Always use the mobile computer as part of an Active Directory 
+            domain. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Store the private keys for users separately from the mobile 
+            computer and import when needed. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>For common storage folders such as "My Documents" and "temporary 
+            folders" encrypt the folder so that all new and temporary files will 
+            be encrypted when created. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Always create new files, or copy existing plaintext files, into 
+            an encrypted folder when the data is extremely sensitive. This will 
+            ensure that all files have never existed in plaintext form on the 
+            machine, and that temporary data files cannot be recovered from 
+            sophisticated disk analysis attacks. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Encrypted folders may be enforced in a domain through the use of 
+            a combination of group policies, logon scripts and security 
+            templates to ensure that standard folders such as "My Documents" are 
+            configured as encrypted folders. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>The Windows XP operating system supports the encryption of data 
+            in offline files. Offline files and folders that are cached locally 
+            should be encrypted when using client-side caching policies. 
+        </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Use SYSKEY in mode 2 or mode 3 (boot floppy or boot password) on 
+            the mobile computer to prevent the system from being booted by 
+            malicious users </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Enable SMB signing in Group Policy for servers that are trusted 
+            for delegation and used for storing encrypted files </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Ensure unencrypted data is removed from the hard drive after 
+            encryption of files and periodically thereafter. 
+      </P></TD></TR></TBODY></TABLE>
+      <P><B>Note </B>SYSKEY mode 1 Is enabled by default on Windows 2000 and 
+      Windows XP. To invoke SYSKEY, from a command prompt or from the Run line 
+      on the Start menu, type "syskey.exe". (See <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;143475&amp;sd=tech">http://support.microsoft.com/default.aspx?scid=kb;en-us;143475&amp;sd=tech</A>for 
+      more information on SYSKEY). <B>Important </B>Encrypting the system TEMP 
+      folder or path may have negative performance consequences on the overall 
+      performance of the system. Encrypting all temporary files may increase 
+      system CPU usage dramatically and should be carefully considered before 
+      enabling. Some application installation programs may also incorrectly copy 
+      encrypted temp files to the program folder and fail to run properly. Users 
+      should contact the application vendor when this behavior occurs. </P>
+      <H3>Deleting PlainText Data </H3>
+      <P>Whenever a new data file is created on an NTFS drive, the file system 
+      allocates data to it in clusters. If the file outgrows the clusters its 
+      been allocated, NTFS allocates additional clusters. If the file later 
+      shrinks or is deleted, NTFS deallocates the unneeded clusters from the 
+      file, and marks them as being available for allocation to a different 
+      file, if needed. Over time, de-allocated files are overwritten as new 
+      files and data are written to the disk. Understanding how NTFS works is 
+      important when implementing a data protection strategy with EFS. </P>
+      <P>Additional information on NTFS and its operation may be found on the 
+      Microsoft Developer Network (MSDN): </P>
+      <P><B>Reducing the Risk of Discovery of Plaintext Shreds </B></P>
+      <P>EFS incorporates a crash recovery scheme whereby no data is lost in the 
+      event of a fatal error such as system crash, disk full, or hardware 
+      failure. This is accomplished by creating a plaintext backup of the 
+      original file being encrypted or decrypted. Once the original is 
+      successfully encrypted or decrypted, the backup is deleted. Creating a 
+      plaintext copy has a side effect; the plaintext version of the file may 
+      exist on the disk until those disk blocks are overwritten by NTFS for some 
+      other file. </P>
+      <P>The recommended way to encrypt sensitive data using EFS is to create a 
+      folder, set the encrypt attribute on it, and then create files within it. 
+      If this is done, the files will be encrypted from the start. EFS will 
+      never create a backup file containing plaintext; this ensures that there 
+      will never be plaintext shreds on the drive. </P>
+      <P><B>Cipher.exe Command-line Utility </B></P>
+      <P>The Cipher.exe command-line utility may be used to overwrite 
+      deallocated file clusters on the NTFS disk to reduce the risk of discovery 
+      of plaintext shreds left over from file conversion. Cipher.exe /W makes 
+      three disk write passes on all unused clusters on the disk. The first pass 
+      writes 0. The second pass writes 0xF. The third pass writes pseudorandom 
+      data. </P><PRE class=codeSample>CIPHER /W:directory  
+ /W  
+Removes data from available unused disk space on the entire volume. If this  
+option is chosen, all other options are ignored. The directory specified can be  
+anywhere in a local volume. If it is a mount point, or points to a directory in  
+another volume, the data on that volume will be removed.  
+</PRE>
+      <P><B>Note </B>Cipher.exe wipes all deallocated files from the specified 
+      disk even if a specific folder is named. It may not be possible to wipe 
+      files smaller than 4K in size as they may exist in the Master File Table 
+      (MFT) and not in separate clusters on the disk. </P>
+      <P><B>To run Cipher.exe </B></P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Log on as an administrator of the local machine. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Close all applications. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>Open a command prompt by selecting Start, then Run, and entering 
+            CMD as the command. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>4.</P></TD>
+          <TD>
+            <P>Type "Cipher /W:&lt;'directory'&gt;" (without the quotes), where 
+            &lt;'directory'&gt; is any directory on the drive you want to clean. 
+            For instance, "Cipher /W:c:\ " will cause the deallocated space on 
+            the C: drive to be overwritten. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>5.</P></TD>
+          <TD>
+            <P>Cipher.exe will begin running, and will display a message when 
+            it's completed. </P></TD></TR></TBODY></TABLE>
+      <P><B>Important </B>Cipher.exe /W may take a very long time to run, 
+      especially on large volumes. It is not possible to stop it once it has 
+      started. Running the chkdsk.exe command on the volume after completion is 
+      a best practice. Also, it is not recommended that the cipher.exe /W be run 
+      multiple times; the intent of the process is a one time cleanup of the 
+      disk. <B>Note </B>NTFS drives can be mounted as directories. For instance, 
+      a drive could be mounted as C:\folder1\D_Drive. This usage enables drives 
+      of this type to be cleaned. </P>
+      <P>The new cipher tool is also available for Windows 2000 by downloading 
+      from the Microsoft Web site: <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;298009&amp;sd=tech">http://support.microsoft.com/default.aspx?scid=kb;en-us;298009&amp;sd=tech</A></P>
+      <H3>Encrypting Offline Files </H3>
+      <P>Windows 2000 introduced the capability to cache offline files (also 
+      known as client side caching). This IntelliMirror™ management technology 
+      allows network users to access files on network shares, even when the 
+      client computer is disconnected from the network. </P>
+      <P>For example, when a mobile user views the share while disconnected, he 
+      or she can still browse, read, and edit files, because the files have been 
+      cached on the client computer. When the user later connects to the server, 
+      the system reconciles the changes with the server. </P>
+      <P>The Windows XP client now enables offline files and folders to be 
+      encrypted using the Encrypting File System. This feature is especially 
+      attractive for traveling professionals that need to work offline 
+      periodically while maintaining the security of their data. Offline folders 
+      and caching, however, are not available for WebDAV shares. </P>
+      <P>A common database on the local machine is used to store all user files 
+      and to limit access to those files through explicit access control lists 
+      (ACLs). The database displays the files to the user in a manner that hides 
+      the database structure and format and appears as a normal folder to the 
+      user. Other user files and folders are not shown, and are not available to 
+      other users. When the offline files are encrypted, the entire database is 
+      encrypted using an EFS machine certificate. Individual files and folders 
+      may not be selected for decryption. Therefore, the entire offline files 
+      database is protected by default from attacks using the native EFS when 
+      this feature is enabled. However, one limitation of the encrypted offline 
+      files database is that files and folders will not be shown as an alternate 
+      color to the user when working offline. The remote server may also be 
+      using encryption of files and folders selectively when online, so this may 
+      appear as an inconsistency to the user when displaying encrypted files 
+      online and offline. </P>
+      <P><B>Important </B>The CSC runs as a SYSTEM process and therefore may be 
+      accessed by any user or process that may run as SYSTEM or act as a SYSTEM 
+      process. This includes administrators on the local machine. Therefore, 
+      when sensitive data is stored in offline folders, administrative access 
+      should be restricted to users and SYSKEY should always be used to thwart 
+      offline attacks. </P>
+      <P><B>To encrypt offline files </B></P>
+      <P>Encrypted offline files is enabled by setting folder options which can 
+      be found in Windows Explorer by selecting <B>Tools </B>and then <B>Folder 
+      Options </B>in the command menu. </P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Select the <B>Offline Files </B>tab as shown in Figure 17 below. 
+            </P>
+            <P><B>Note </B>This option is available in Windows XP Professional. 
+            and in Windows Server 2003 if the Remote Desktop is disabled. </P>
+            <DIV style="WIDTH: 335px"><IMG height=405 
+            alt="Figure 17: Selecting the Offline Files tab" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt22.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 17: Selecting the Offline Files tab 
+            </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt22_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt22_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Select <B>Enable Offline Files </B>and <B>Encrypt offline files 
+            to secure data. </B></P>
+            <P><B>Note </B>This option will be unavailable if the policy is set 
+            through group policy in the domain. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>Click <B>OK </B>. </P></TD></TR></TBODY></TABLE>
+      <P>Offline files will be encrypted when cached locally using a private key 
+      and certificate for the SYSTEM account on the client machine. </P>
+      <P><B>Important </B>Never encrypt files that are stored in a roaming user 
+      profile as the system will not be able to open the files in the profile 
+      when it is loaded at logon. </P>
+      <H3>Permanent Offline Users </H3>
+      <P>In a general sense, offline users of EFS (those not regularly connected 
+      to a domain or network) will have little or no special requirements for 
+      EFS operations. However, some organizations may choose to allow some 
+      offline users to maintain a copy of a DRA's private key and certificate on 
+      a floppy disk for emergencies while the user is traveling and offline. It 
+      should be noted that this practice is generally not recommended and should 
+      only be used in extreme circumstances. When employed, the private key file 
+      (*.PFX) should be protected with a strong password and the floppy disk 
+      should be kept separate from the mobile computer. </P>
+      <H3>EFS with WebDAV Folders </H3>
+      <P>EFS with Web Distributed Authoring and Versioning (WebDAV) folders 
+      provides simple and secure ways for individual and corporate users to 
+      share sensitive data across insecure networks. EFS with WebDAV eliminates 
+      the need to purchase specialized software to share encrypted files between 
+      users, businesses or organizations in a secure manner. The strong 
+      encryption capabilities of EFS, combined with the file sharing 
+      functionality enabled in Windows XP, simplifies the process of sharing 
+      sensitive data. Files may be stored on common file servers or Internet 
+      communities such as the Microsoft Network ( <A 
+      href="http://www.msn.com/">http://www.msn.com/</A>) for easy access while 
+      maintaining strong security through EFS. </P>
+      <P>EFS with WebDAV folders also enables numerous business-to-business and 
+      collaboration scenarios for organizations looking to achieve simple 
+      security solutions without deploying complex infrastructure or expensive 
+      product technologies. For more information on EFS with WebDAV folders, see 
+      Encrypted Files on a Server later in this article. </P>
+      <H3>Clearing Page File at Shutdown </H3>
+      <P>Ensure that the system page file is cleared before shutdown. This will 
+      ensure that memory data fragments will not be paged to disk in clear text 
+      form at shutdown. This is enabled through local or domain Group Policy. 
+      </P>
+      <P><B>To clear page file at shutdown </B></P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Click through the following path using the Group Policy MMC 
+            snap-in: </P>
+            <TABLE cellSpacing=0 cellPadding=0 border=0>
+              <TBODY>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Computer configuration </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Windows settings </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Security settings </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Local Policies </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Security Options </P></TD></TR></TBODY></TABLE></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Open the <B>Shutdown: Clear virtual memory pagefile </B>object. 
+            </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>Select the <B>Enabled </B>radio button as shown below in Figure 
+            18 and click <B>OK </B>. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>4.</P></TD>
+          <TD>
+            <P>Close the <B>Group Policy MMC snap-in </B>. </P>
+            <DIV style="WIDTH: 335px"><IMG height=229 
+            alt="Figure 18: Defining Shutdown: Clear virtual memory pagefile policy setting" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt23.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 18: Defining Shutdown: Clear 
+            virtual memory pagefile policy setting </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt23_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt23_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV></TD></TR></TBODY></TABLE>
+      <H3>Default Encryption Algorithms </H3>
+      <P>All exported versions of Windows 2000 use 56-bit key sizes by default 
+      unless the 128-bit encryption pack is applied. Workstations that have the 
+      128-bit encryption pack installed may decrypt files with 56-bit key 
+      lengths and will encrypt all new files with 128-bit key lengths. However, 
+      machines that are only 56-bit-capable may not open files that have been 
+      encrypted with 128-bit key lengths. This scenario is especially important 
+      where a user has a roaming user profile and may use different machines 
+      that have different encryption capabilities. </P>
+      <P>The Windows XP operating system supports the use of a stronger 
+      symmetric algorithm than the default DESX algorithm included with the 
+      Windows 2000 operating system. The default algorithm for Windows 2000 and 
+      Windows XP is DESX. The default algorithm for Windows XP Service Pack 1 
+      and Windows Server 2003 is Advanced Encryption Standard (AES) using a 
+      256-bit key. For users requiring greater symmetric key strength with a 
+      FIPS 140-1 compliant algorithm, the 3DES algorithm can be enabled. </P>
+      <P><B>To enable the 3DES algorithm in Windows XP </B></P>
+      <P>To enable the 3DES algorithm in Windows XP, either enable the local 
+      computer policy or the appropriate Group Policy in the site, domain or OU 
+      of the targeted computers. </P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Click through the following path: </P>
+            <TABLE cellSpacing=0 cellPadding=0 border=0>
+              <TBODY>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Computer configuration </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Windows settings </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Security settings </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Local Policies </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Security Options </P></TD></TR></TBODY></TABLE></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Open the <B>System cryptography: Use FIPS compliant algorithms 
+            for encryption </B>object. </P>
+            <P><B>Important </B>System cryptography applies to both EFS and IP 
+            Security (IPSec). </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>Select the <B>Enabled </B>radio button as shown in Figure 19 
+            below, then click <B>OK </B>. </P></TD></TR></TBODY></TABLE>
+      <P>Once enabled, a Windows XP client may open files encrypted with both 
+      the DESX and 3DES algorithms However, all new files will be encrypted with 
+      the new 3DES algorithm. </P>
+      <DIV style="WIDTH: 335px"><IMG height=229 
+      alt="Figure 19: Defining the System cryptography: Use FIPS compliant algorithms policy setting" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt24.gif" 
+      width=335 border=0><BR>
+      <P class=figureCaption><B>Figure 19: Defining the System cryptography: Use 
+      FIPS compliant algorithms policy setting </B><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt24_big.gif" 
+      target=_blank>See full-sized image. </A><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt24_BIG.gif" 
+      target=_blank>See full-sized image.</A></P>
+      <DIV class=figureRule></DIV></DIV>
+      <P><B>Note </B>If a user needs to access an encrypted file from both 
+      Windows 2000 and Windows XP, the AES 256 nor the 3DES algorithm should not 
+      be enabled. The Windows 2000 operating system does not support the AES or 
+      3DES algorithms. </P>
+      <P>Windows Server 2003 also supports the ability specify larger default 
+      RSA key sizes for keys generated for EFS. The default key size used by 
+      Windows XP and Windows 2003 is 1024 bits with the Microsoft Bsse Provider. 
+      With Windows Server 2003, this default size can be changed by setting the 
+      following registry key with a DWORD value: </P><PRE class=codeSample>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\EFS\RSAKeyLength  
+Range: 1024 to 16384.  
+</PRE>
+      <P>If a number is larger than 16384, it will be ignored. If the number is 
+      not a multiple of 8, it will be reduced to the next multiple of 8. If the 
+      length is greater than 1024, the Microsoft Enhanced Provider CSP will be 
+      used for generating the key. </P>
+      <P><B>Importan </B>t Only the Microsoft Base, Enhanced and Strong 
+      Cryptographic Service providers may be used with the encrypting file 
+      system. Smartcards and strong private key protection places on key 
+      containers are also not supported with EFS </P>
+      <P>For other EFS best practices, see Microsoft Knowledge Base article: <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;223316&amp;sd=tech">http://support.microsoft.com/default.aspx?scid=kb;en-us;223316&amp;sd=tech</A></P>
+      <H3>Show Encrypted Files in Color </H3>
+      <P>The Windows XP client now allows both encrypted and compressed files to 
+      be displayed with alternate colors in Windows Explorer. This feature is 
+      enabled by setting folder options which can be found in Windows Explorer 
+      by selecting <B>Tools </B>and then <B>Folder Options </B>in the command 
+      menu. </P>
+      <P><B>To show encrypted files in color </B></P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Select the <B>View </B>tab in the <B>Folder Options </B>dialog 
+            box </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Check the box for Show encrypted or compressed NTFS files in 
+            color as shown in Figure 20 below. When this is applied to a folder, 
+            all encrypted files will be displayed as green in Windows Explorer. 
+            </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>If you would like to have this setting apply to all folders on 
+            the machine, select the <B>Apply to All Folders </B>button and 
+            choose <B>Yes </B>when prompted. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>4.</P></TD>
+          <TD>
+            <P>Click OK to close the dialog box. </P>
+            <DIV style="WIDTH: 335px"><IMG height=408 
+            alt="Figure 20: Selecting options for showing encrypted files in color" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt25.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 20: Selecting options for showing 
+            encrypted files in color </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt25_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt25_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV></TD></TR></TBODY></TABLE>
+      <H3>Using EFS with Standalone Machines or NT 4.0 Domains </H3>
+      <P>Although EFS does not have the same capabilities or benefits when used 
+      on standalone machines, using EFS in workgroup mode or as members of NT 
+      4.0 domains is a valid scenario. </P>
+      <P><B>Note </B>Only Windows 2000 or Windows XP computers may use EFS. The 
+      EFS capability is bound to the machine and not to the user account. This 
+      also means that in a mixed NT4.0/Windows 2000 environment, a roaming user 
+      who has the appropriate EFS keys in his profile cannot open or read EFS 
+      encrypted files from a Windows NT 4.0 Workstation. </P>
+      <P><B>Managing EFS in a Non-Active Directory Environment </B></P>
+      <P>The largest issue with EFS in a non-Active Directory environment is one 
+      of manageability. </P>
+      <P>Considerations include: </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>For Windows 2000, the default setting allows anyone that can log 
+            on to the workstation or server as the local Administrator account 
+            to decrypt any user's encrypted files on that machine. This makes 
+            workgroup mode machines especially vulnerable to offline disk editor 
+            attacks. Windows XP and Windows Server 2003 computers are not 
+            susceptible to this attack. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If a user encrypts a file and corrupts or deletes the certificate 
+            store of both the user and the local DRA, it will be impossible to 
+            recover or decrypt the files. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If there is a need to recover the files without the user's 
+            permission, such as after termination or in response to a subpoena 
+            by a law enforcement agency, the files will be unrecoverable if the 
+            user both corrupts the certificate store and mistakenly or 
+            maliciously deletes the DRA certificate. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>No central key database exists for recovery. 
+      </P></TD></TR></TBODY></TABLE>
+      <P>When using EFS in a non-Active Directory environment, some key best 
+      practices should be followed: </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>When using Windows 2000 computers, the default DRA private key 
+            should always be removed from a system running in workgroup mode and 
+            stored separately from the system. Computers in workgroup mode are 
+            especially vulnerable to offline disk editor attacks. Windows XP and 
+            Windows Server 2003 computers are not susceptible to this attack. 
+            </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Use a SYSKEY mode with a boot floppy or master password that must 
+            be entered prior to system boot. The floppy and/or master password 
+            should be stored separately from the system. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Install machines using sysprep and custom scripts to enable a 
+            central recovery agent. This can be achieved by having a run-once 
+            registry key that deletes the existing local DRA and inserts a 
+            centralized DRA for the organization. The change must be performed 
+            after the sysprep mini-setup that generates the default DRA. This 
+            method is especially useful for machines in NT 4.0 domains. The best 
+            practice is to use a Microsoft CA to issue a DRA certificate for the 
+            central recovery agent. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If a machine and/or user are migrated to a Windows 2000 or 
+            Windows Server 2003 Active Directory environment at a later date 
+            with an enterprise CA, it is important to note that clients will 
+            continue to use the self-signed certificates, and not automatically 
+            enroll for a new certificate once they are joined to an Active 
+            Directory domain. However, the default domain recovery agent will 
+            automatically take effect for all new files and older encrypted 
+            files as they are modified. </P></TD></TR></TBODY></TABLE>
+      <P><B>To view the current DRA certificate for a standalone machine or a 
+      machine in an NT 4.0 domain </B></P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Open the Group Policy MMC snap-in for the Local Computer. Click 
+            through to the local computer policy to find the local DRAs as shown 
+            in Figure 21 below. </P>
+            <TABLE cellSpacing=0 cellPadding=0 border=0>
+              <TBODY>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Computer configuration </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Windows settings </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Security settings </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Public Key Policies </P></TD></TR>
+              <TR>
+                <TD class=listBullet vAlign=top>•</TD>
+                <TD class=listItem>
+                  <P>Encrypted File System </P></TD></TR></TBODY></TABLE>
+            <DIV style="WIDTH: 335px"><IMG height=176 
+            alt="Figure 21: Finding the local Encrypted Data Recovery Agents" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt26.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 21: Finding the local Encrypted 
+            Data Recovery Agents </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt26_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt26_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV></TD></TR></TBODY></TABLE>
+      <H3>Resetting Local Passwords on Windows XP </H3>
+      <P>Windows XP has new behavior regarding locally changed passwords and 
+      EFS. In Windows 2000, when a local user password was reset by an 
+      administrator, the administrator or third party could theoretically use 
+      the newly changed account to log on as the user and decrypt the encrypted 
+      files. In Windows XP, the changing of a local user password by an 
+      administrator, or through a method other than by the user, will block all 
+      access to previously encrypted files by the user. </P>
+      <P>In summary, the profile and keys of the user will be lost and will not 
+      be available to the account with the reset password. Windows XP gives the 
+      following warning when attempting to reset a user account password: </P>
+      <P><B>Warning </B>Resetting this password might cause irreversible loss of 
+      information for this user account. For security reasons, Windows protects 
+      certain information by making it impossible to access if the user's 
+      password is reset. </P>
+      <P>This feature helps to guard against offline attacks and prevents rogue 
+      administrators from gaining access to encrypted files of other users. </P>
+      <H3>Encrypted Files on a Server </H3>
+      <P>Windows XP supports two types of encrypted files on remote servers: 
+</P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Delegated server mode </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>EFS over WebDAV </P></TD></TR></TBODY></TABLE>
+      <P><B>Note </B>The Windows 2000 operating system does not support EFS over 
+      WebDAV. </P>
+      <H3>Delegated Server Mode </H3>
+      <P>Windows 2000, Windows XP and Windows Server 2003 permit a user to 
+      remotely encrypt files on a server if the server has an NTFS partition and 
+      the server is trusted for delegation in the Active Directory. The user 
+      account must <B>not </B>be marked as "sensitive and cannot be delegated" 
+      in the Active Directory. </P>
+      <P>Remote encryption requires that a user's certificate and private key be 
+      loaded in a local profile on the server for encryption and decryption 
+      operations. The server obtains access to the profile through Kerberos 
+      delegation. Remotely encrypted files will only be encrypted using the 
+      private keys stored in this profile. If a roaming profile is available, it 
+      will be copied locally. </P>
+      <P><B>Note </B>A user will have a profile and private keys stored on the 
+      server even if the user has never logged on interactively to the server. 
+      </P>
+      <P>Smart card-based certificates and keys are not currently supported with 
+      the Encrypting File System. Cross-forest encryption of files on remote 
+      servers is also not supported in delegated server mode for remote 
+      encryption. If constrained delegation is used with a Windows Server 
+      2003-based server, the server and the user account must exist in the same 
+      Active Directory domain. For more information on this topic, refer to the 
+      Windows Server 2003 help files. For encryption of files on remote servers 
+      across forest boundaries, the EFS over WebDAV method should be employed. 
+      </P>
+      <P>The profile can be obtained in one of two ways: </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>The user has a roaming user profile (RUP), which is downloaded 
+            when the server impersonates the user. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>The server generates a new local profile on behalf of the user 
+            and subsequently requests or generates a self-signed EFS 
+            certificate. </P></TD></TR></TBODY></TABLE>
+      <P><B>Important </B>If you are using EFS in delegated server mode with a 
+      Microsoft cluster server, it is important that all users have roaming user 
+      profiles. Due to the nature of user key material existing in the user 
+      profile, a roaming profile is necessary for the same key to be available 
+      on both cluster nodes in case of failover. If a roaming user profile is 
+      not used, the user data will not be able to be decrypted on the second 
+      node when failover occurs. EFS with clusters is only supported with 
+      Windows Server 2003. For more information on configuring a Windows Server 
+      2003 cluster to support Kerberos authentication and EFS, please refer to 
+      the checklist in the Windows Server 2003 help files. </P>
+      <H3>File Sharing on Remote Servers </H3>
+      <P>File sharing on remote servers that are trusted for delegation has some 
+      very unique challenges regarding sharing certificates of other users. If 
+      the users are not using roaming user profiles, then the server will be 
+      using unique certificates for the users for the files encrypted on the 
+      server. This condition exists despite the fact that the user may already 
+      have enrolled for an EFS certificate and published that certificate to the 
+      Active Directory. Effectively, the user will not know which certificate to 
+      choose from the Active Directory when adding other users to an encrypted 
+      file. There is no way to determine which certificate the server has used 
+      for encryption. </P>
+      <P>This scenario is exacerbated by the fact that users choose certificates 
+      from their local machine store or the Active Directory, not from the Other 
+      People or Trusted People store on the server. It is not recommended to 
+      share files that are encrypted on the server unless one of the following 
+      workarounds is employed: </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>The users have roaming user profiles </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>EFS over WebDAV file sharing is used </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>An alternate method for identifying the correct certificate is 
+            provided (For example: Only publishing server created certificates 
+            to Active Directory) </P></TD></TR></TBODY></TABLE>
+      <P><B>Performance </B></P>
+      <P>Windows Server 2003 is tuned to optimize the caching of user keys on 
+      the server when the server is being used for remote server encryption. By 
+      default, the server will cache up to 15 user key handles in memory to 
+      increase encryption performance on the server. However, the default may be 
+      changed by an administrator by editing the following registry value: </P>
+      <P><B>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\EFS\UserCacheSize 
+      DWORD </B></P>
+      <P>The acceptable values are between 5 and 30 for this registry value. 
+</P>
+      <P><B>Note </B>Private keys are not stored in cached memory, but only as a 
+      handle to the CryptoAPI key container. The server cache will be held in 
+      memory and cleared only on reboot of the computer. </P>
+      <P><B>Disaster Recovery </B></P>
+      <P>Remote encryption of files on a server introduces new challenges in 
+      disaster recovery that require administrators to take steps to preserve 
+      the ability of users to decrypt files that have been previously encrypted. 
+      In disaster recovery scenarios, if data files have been backed up but the 
+      secured user profiles containing the private keys of users have not been 
+      backed up(and RUPs are not used), users will not be able to decrypt or 
+      access the previously encrypted files. If this should occur, only the data 
+      recovery agents will be able to decrypt previously encrypted files. </P>
+      <P>This may be a tedious process for some organizations. In order to avoid 
+      this scenario, several options exist: </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Back up the full operating system and profile hives, not just 
+            data files. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Use roaming user profiles. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>In the case of a re-directed "My Documents" folder to a file 
+            server through Group Policy, change Group Policy Objects (GPO) to 
+            re-direct "My Documents" to an alternate server. (For example, if 
+            you are encrypting files in "My Documents" and "My Documents" is 
+            redirected to a server through Group Policy, changing the server 
+            path in the Group Policy will mitigate the issue.) For additional 
+            information on Group Policy, refer to the Group Policy article on <A 
+            href="http://www.microsoft.com/windows2000/techinfo/howitworks/management/grouppolwp.asp">http://www.microsoft.com/windows2000/techinfo/howitworks/management/grouppolwp.asp</A></P></TD></TR></TBODY></TABLE>
+      <P>For more information on this topic, refer to Microsoft Knowledge Base 
+      article: <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;283223&amp;sd=tech">283223 
+      - Recovery of Encrypted Files on a Server </A>. </P>
+      <H3>EFS with WebDAV Folders </H3>
+      <P>The Windows XP client supports a new method for encrypting files to 
+      remote servers through a protocol known as WebDAV. When the Windows XP 
+      client maps a drive to a WebDAV access point on a remote server, files may 
+      be encrypted locally on the client and then transmitted as a raw encrypted 
+      file to the WebDAV server using an HTTP PUT command. Similarly, encrypted 
+      files downloaded to a Windows XP client are transmitted as raw encrypted 
+      files and decrypted locally on the client using an HTTP GET command. The 
+      temporary internet files location is used for intermediate transfer of the 
+      files using HTTP where the WebDAV "proppatch" and "propfind" verbs are 
+      used to detect and set the encrypted file attribute for Windows XP. 
+      Therefore, only public and private key pairs on the client are ever used 
+      in encrypting files. </P>
+      <P>The WebDAV redirector is a new mini-redirector that supports the WebDAV 
+      protocol for remote document sharing using hypertext transfer protocol 
+      (HTTP). The WebDAV redirector supports the use of existing applications, 
+      and it allows file sharing across the Internet (through firewalls, 
+      routers, etc.) to HTTP servers. Both Internet Information Server (IIS) 5.0 
+      (Windows 2000) and IIS 6.0 (Windows Server 2003) support WebDAV folders 
+      known as Web folders. The WebDAV re-director does have some general limits 
+      on the file that may be transmitted using the WebDAV protocol. The actual 
+      limitation may vary dependent on the amount of virtual memory available, 
+      but in general 400 megabytes is the maximum file size that may be used in 
+      Windows XP with EFS over WebDAV. </P>
+      <P>The WebDAV protocol does not necessarily support rich file ACLs on 
+      files made available on a WebDAV share (publishing point). WebDAV 
+      abstracts files much like the FAT file system which does not have per-file 
+      based ACLs. </P>
+      <P>A WebDAV folder can be created on a Windows 2000 or Windows XP server 
+      by enabling Web Sharing on a folder on a server. </P>
+      <P><B>To enable Web sharing </B></P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Right-click on a folder on the server and select <B>Properties 
+            </B>. </P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Select the <B>Web Sharing </B>tab as shown in Figure 22 below. 
+            </P>
+            <DIV style="WIDTH: 335px"><IMG height=406 
+            alt="Figure 22: Properties—Web Sharing" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt27.gif" 
+            width=335 border=0><BR>
+            <P class=figureCaption><B>Figure 22: Properties—Web Sharing 
+            </B><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt27_big.gif" 
+            target=_blank>See full-sized image. </A><BR><A 
+            href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt27_BIG.gif" 
+            target=_blank>See full-sized image.</A></P>
+            <DIV class=figureRule></DIV></DIV></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>3.</P></TD>
+          <TD>
+            <P>Next, click the <B>Share this folder </B>radio button and then 
+            click <B>OK </B>. WebDAV is now enabled on the server through this 
+            folder. </P></TD></TR></TBODY></TABLE>
+      <P>Files and folders, when encrypted using a WebDAV share, will appear as 
+      unencrypted if a user or administrator logs on to the server locally. Once 
+      a file has been encrypted using WebDAV, that file should only be accessed 
+      and decrypted using WebDAV. This unique behavior, however, does not affect 
+      the ability to backup and restore the server using NTBACKUP.exe or the NT 
+      backup API set. </P>
+      <P>Administrators and users should take care to not encrypt files locally 
+      on a volume that hosts a WebDAV share or to set the encryption attribute 
+      locally. All administration should be through the WebDAV share only. It is 
+      also important to note that if a user does not have a key to decrypt the 
+      file on a WebDAV share, the user will not be able to specify the advanced 
+      EFS details of the file, such as the users that are allowed to decrypt the 
+      file. The user will instead get an "access denied" error. </P>
+      <P><B>Note </B>A WebDAV server may not be used as a Distributed File 
+      System (DFS) root. However, a WebDAV folder (share) may be used as a leaf 
+      link in a DFS path. </P>
+      <H3>Migrating to New Certificates </H3>
+      <P>For a number of reasons, a user may wish to migrate to using a new 
+      certificate or a new key after a period of time. This is especially 
+      important for users that have been using EFS in a non-domain environment, 
+      or an environment without a Microsoft certificate authority. It is 
+      possible to replace the certificate being used by EFS for local file 
+      encryption in two steps: </P>
+      <TABLE class=numberedList cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>1.</P></TD>
+          <TD>
+            <P>Replace the following registry value on the local machine for the 
+            current user with the thumbprint of the new certificate to be used: 
+            </P>
+            <P><B>HKCU\Software\Microsoft\Windows 
+            NT\EFS\CurrentKeys\CertificateHash </B></P></TD></TR>
+        <TR vAlign=top>
+          <TD class=listNumber noWrap align=right>
+            <P>2.</P></TD>
+          <TD>
+            <P>Run the cipher.exe utility with the /K option </P><PRE class=codeSample>C:\&gt;cipher /?  
+</PRE>
+            <P>Displays or alters the encryption of directories [files] on NTFS 
+            partitions. </P><PRE class=codeSample> CIPHER [/E | /D] [/S:directory] [/A] [/I] [/F] [/Q] [/H] [pathname [...]]  
+ CIPHER /K  
+ /K    
+</PRE>
+            <P>Creates new file encryption key for the user running Cipher. If 
+            this option is chosen, all the other options will be ignored. 
+        </P></TD></TR></TBODY></TABLE>
+      <P><B>Third Party Certification Authorities </B></P>
+      <P>A third party certification authority may be used to issue certificates 
+      for EFS and a data recovery agent. For more information, refer to 
+      Microsoft knowledge base article 273856: <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;273856&amp;sd=tech">http://support.microsoft.com/default.aspx?scid=kb;en-us;273856&amp;sd=tech</A></P>
+      <H3>EFS and System Restore </H3>
+      <P>Windows XP includes a new feature known as "System Restore". System 
+      Restore allows a user to restore the operating system to a previously 
+      known state by automatically monitoring and archiving system files. In 
+      general, System Restore does not affect EFS since normal user files that 
+      would be encrypted are not monitored. Also, since system files may not be 
+      encrypted with EFS, there is no impact in that area either. However, since 
+      application files may be encrypted, it is important to understand how 
+      using System Restore may affect the security of encrypted files. </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If you decrypt a previously encrypted monitored file, then 
+            restore to a point before the file was decrypted, System Restore 
+            will not revert the file to its encrypted state, it will remain 
+            decrypted after the restore. If you undo the restore, the file will 
+            remain decrypted. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If you encrypt a monitored file, then restore to a point before 
+            the monitored file was encrypted, System Restore will revert the 
+            file to a pre- or unencrypted state. If you undo the restore, the 
+            file will remain un-encrypted. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If you modify a monitored file which is encrypted for multiple 
+            users, then restore to a point before the modification occurred, 
+            System Restore will revert the file modification, but the file will 
+            now only be accessible by the first user who modified the file after 
+            the restore point was created. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>When you undo the restore, only the user who ran the restore will 
+            be able to access the file since the filter will backup the file 
+            during restore in the context of the user who is running the restore 
+            operation. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If you encrypt a directory and then restore to a point before it 
+            was encrypted, the directory will remain encrypted. Monitored files 
+            created in this directory, during this restore point, will inherit 
+            the directory's encryption attribute, but will be deleted by 
+            restore. Monitored (and unmonitored) files moved into this 
+            directory, will retain the encryption status from the directory in 
+            which they were created (if there is one). After restore, monitored 
+            files will be moved back to the original directory and retain the 
+            encryption status from the directory in which they were recreated. 
+            If you undo the restore, the directory will remain encrypted and the 
+            files created in this directory will be restored with all their 
+            previous encryption keys. Also, any files moved into this directory 
+            will be restored with their correct encryption state (which may mean 
+            they are not encrypted). </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If you delete a monitored encrypted file and then restore to a 
+            point before the delete, System Restore will revert the delete and 
+            the deleted file will be restored with its encryption attributes 
+            intact. Undoing this restore will result in the file again being 
+            deleted. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If you delete a directory which is encrypted, then restore to a 
+            point before it was deleted, System Restore will restore the 
+            directory with its encryption attributes intact. Undoing this 
+            restore will result in the directory again being deleted. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If you modify an encrypted directory (change names), then restore 
+            to a point before the modification, System Restore will revert the 
+            modifications and leave the directorys encryption attributes intact. 
+            Undoing the restore will undo the replace and the modification, and 
+            the encryption attributes will remain intact. 
+      </P></TD></TR></TBODY></TABLE>
+      <P><B>Best Practices </B></P>
+      <P>The following is recommended to retain the best security coverage when 
+      using encryption on monitored file types (for example: .dll, .exe, .ini, 
+      etc.): </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Turn off System Restore (losing all previous restore points). 
+          </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Complete the encryption settings, and then turn System Restore 
+            back on to ensure that the system cannot be reverted to a 
+            pre-encrypted state. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>If encryption is used on System Restore monitored file types, it 
+            is recommended that encryption be applied to these files in a 
+            partition/drive that's excluded from System Restore protection. This 
+            will reduce the risk of restoring to a pre-encrypted state. 
+        </P></TD></TR></TBODY></TABLE>
+      <DIV style="MARGIN-TOP: 3px; MARGIN-BOTTOM: 10px"><A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top"><IMG 
+      height=9 alt="Top of page" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_up.gif" 
+      width=7 border=0></A><A class=topOfPage 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top">Top 
+      of page</A></DIV><A name=XSLTsection128121120120></A>
+      <H2>Data Recovery Versus Key Recovery </H2>
+      <P>The Windows XP and Windows Server 2003 operating systems support both 
+      key recovery and data recovery. Both solutions have advantages and 
+      disadvantages. There is no definitive answer to the question, "Which 
+      recovery option—key or data— is better?" Both solutions have technical 
+      advantages and disadvantages, and the decision to use one or both is a 
+      subjective one. Both provide viable solutions when used either 
+      individually or together. This section is intended to identify some of the 
+      key advantages and disadvantages associated with these recovery options so 
+      that an organization can make an informed decision. </P>
+      <P><B>Data recovery </B>should be used when an organization desires the 
+      ability to recover data, but not access to the individual private keys of 
+      a user. An organization may disable the ability to perform data recovery 
+      in a Windows 2000 domain environment by first enabling a data recovery 
+      agent in the domain and then destroying the private keys associated with 
+      the DRA. This has the net effect of enabling EFS, but disabling the 
+      ability to recover data. Windows Server 2003 domains with Windows XP 
+      clients can disable the recovery agent. </P>
+      <P><B>Data recovery and key recovery </B>should not be used when an 
+      organization wants to protect data from all parties except the original 
+      user. If data should not be accessed or recovered by any person other than 
+      the author/owner, neither data recovery nor key recovery processes should 
+      be implemented. </P>
+      <H3>Advantages of Data Recovery </H3>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Does not require a certification authority or PKI infrastructure. 
+            </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Data recovery policies can be managed centrally using the Active 
+            Directory. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Users do not have to manage certificates or private keys. 
+        </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Decryption can be limited to the user only (requires deleting DRA 
+            keys while maintaining policy). </P></TD></TR></TBODY></TABLE>
+      <H3>Disadvantages of Data Recovery </H3>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>An administrative process must recover user data. A user may not 
+            recover their own data. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Data recovery occurs on a file-by-file basis as a manual process. 
+            </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Users must re-enroll for new certificates. This is because only 
+            data is recovered and not the keys of a user. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Administrators must revoke old certificates. This is because it 
+            is assumed that when a key is lost it's been compromised. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Standalone workstations, or workstations in non-Active Directory 
+            environments, cannot be centrally managed. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Data recovery is specific to the EFS application. 
+        </P></TD></TR></TBODY></TABLE>
+      <H3>Advantages of Key Recovery </H3>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Users do not have to perform re-enrollment for certificates, 
+            change security settings, etc. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Existing certificates do not have to be revoked. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Users do not have to recover any data or e-mail due to lost 
+            private keys. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>All data encrypted by a public key in a certificate can be 
+            recovered after a private key has been recovered. 
+      </P></TD></TR></TBODY></TABLE>
+      <H3>Disadvantages of Key recovery </H3>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>User key recovery is a manual process involving administrators 
+            and users </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Key recovery allows administrative access to the private keys of 
+            users. </P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P>Non-repudiation assurance may not be available with key archival 
+            and recovery. </P></TD></TR></TBODY></TABLE>
+      <DIV style="MARGIN-TOP: 3px; MARGIN-BOTTOM: 10px"><A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top"><IMG 
+      height=9 alt="Top of page" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_up.gif" 
+      width=7 border=0></A><A class=topOfPage 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top">Top 
+      of page</A></DIV><A name=XSLTsection129121120120></A>
+      <H2>Troubleshooting </H2>
+      <P>The most common issue in using EFS is the association of the file and 
+      the certificate used to encrypt the file. If the user or DRA does not have 
+      the private key associated with the certificate identified in the file's 
+      advanced details, the user will not be able to open the file. </P>
+      <P>The most common error a user will receive is "access denied". Often 
+      this is caused by the user not having access to the private key associated 
+      with the certificate that encrypted the file. This occurs frequently when 
+      users re-install a workgroup machine without backing up the local user 
+      keys and certificates associated with EFS. To easily determine which 
+      certificates were used to encrypt the file, select the <B>Advanced Details 
+      </B>button of the file properties. Both the user that can decrypt the file 
+      and the DRA that can recover the file are listed, along with the 
+      certificate thumbprint of the certificates used to encrypt the session key 
+      for the file as shown in Figure 23 below The certificate thumbprint is the 
+      hash of the certificate actually used to encrypt the session key for the 
+      given user. </P>
+      <DIV style="WIDTH: 335px"><IMG height=337 
+      alt="Figure 23: Illustrating encryption details" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt28.gif" 
+      width=335 border=0><BR>
+      <P class=figureCaption><B>Figure 23: Illustrating encryption details 
+      </B><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt28_big.gif" 
+      target=_blank>See full-sized image. </A><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt28_BIG.gif" 
+      target=_blank>See full-sized image.</A></P>
+      <DIV class=figureRule></DIV></DIV>
+      <P>The certificate hash, or thumbprint, for a certificate can be viewed by 
+      opening the certificate in the <B>Certificates </B>MMC snap-in for the 
+      user as shown in Figure 24 below. </P>
+      <DIV style="WIDTH: 335px"><IMG height=391 
+      alt="Figure 24: Certificate details" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt29.gif" 
+      width=335 border=0><BR>
+      <P class=figureCaption><B>Figure 24: Certificate details </B><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt29_big.gif" 
+      target=_blank>See full-sized image. </A><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt29_BIG.gif" 
+      target=_blank>See full-sized image.</A></P>
+      <DIV class=figureRule></DIV></DIV>
+      <P>The second most common issue is that a server is not trusted for 
+      delegation when trying to encrypt or decrypt a file on a remote server. 
+      This is usually exhibited by the dialog box shown in Figure 25 below: </P>
+      <DIV style="WIDTH: 335px"><IMG height=172 
+      alt="Figure 25: Error Applying Attributes" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/crypt30.gif" 
+      width=335 border=0><BR>
+      <P class=figureCaption><B>Figure 25: Error Applying Attributes </B><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt30_big.gif" 
+      target=_blank>See full-sized image. </A><BR><A 
+      href="http://www.microsoft.com/technet/images/prodtechnol/winxppro/deploy/images/crypt30_BIG.gif" 
+      target=_blank>See full-sized image.</A></P>
+      <DIV class=figureRule></DIV></DIV>
+      <P>Additional issues that may result involve the use of an improper 
+      cryptographic service provider (CSP) or invalid certificate extensions 
+      required by EFS. If a non-Microsoft CSP is used to generate an EFS key, 
+      the system will reject the certificate and generate a new key and 
+      certificate automatically to be used without user warning. EFS will also 
+      reject certificates that correspond to key containers that have strong 
+      private key protection set. </P>
+      <P>For additional details, please refer to the Microsoft Knowledge Base at 
+      <A href="http://support.microsoft.com/">http://support.microsoft.com/</A>. 
+      </P>
+      <H3>Data Protection API </H3>
+      <P>To understand the third most common issue that users encounter with 
+      Encrypting File System, it is necessary to understand how the Windows 
+      operating system protects private keys, passwords and user secrets using 
+      the Data Protection API. </P>
+      <P><B>The Data Protection API (DPAPI) creates a master encryption key 
+      </B>derived from the user password to protect this information, which is 
+      stored in the Active Directory or on local machines, and made available 
+      after successful user logon. For more information on DPAPI, see <A 
+      href="http://www.microsoft.com/library/en-us/dnsecure/html/windataprotection-dpapi.asp">http://www.microsoft.com/library/en-us/dnsecure/html/windataprotection-dpapi.asp</A></P>
+      <P><B>The most common issue with Windows XP </B>occurs when a local user 
+      on a workgroup computer has their password reset by a local administrator. 
+      When a local password reset occurs, the DPAPI master key is lost, and the 
+      user will no longer be able to access their private keys associated with 
+      encrypted files. This behavior is designed as a security feature against 
+      offline attacks and does not apply to domain joined machines with domain 
+      based user accounts. </P>
+      <P><B>A common issue with domain-based accounts </B>may occur when 
+      changing a user password over RAS (dial-up or VPN). In this case, the user 
+      password is changed with the domain controller and the DPAPI master key 
+      updated, however it will not be replicated immediately. When users 
+      disconnect and attempt to access locally encrypted files, they may receive 
+      an "Access Denied" error message. To resolve this issue, the user may 
+      connect to the network normally and log on to update the DPAPI master key, 
+      or to set the following registry DWORD value in the registry: </P><PRE class=codeSample>HKLM\SOFTWARE\\Microsoft\\Cryptography\\Protect\\Providers\\df9d8cd0-1501-  
+11d1-8c7a-00c04fc297eb  
+Name: ProtectionPolicy  
+Value: 0x1  
+</PRE>
+      <P><B>Warning </B>Use of this registry key may place the user account at 
+      risk for offline attack as a local password reset will no longer 
+      invalidate the DPAPI master key. </P>
+      <DIV style="MARGIN-TOP: 3px; MARGIN-BOTTOM: 10px"><A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top"><IMG 
+      height=9 alt="Top of page" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_up.gif" 
+      width=7 border=0></A><A class=topOfPage 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top">Top 
+      of page</A></DIV><A name=XSLTsection130121120120></A>
+      <H2>Summary </H2>
+      <P>Windows XP and Windows Server 2003 provide significant advancements in 
+      data recovery and protection, and private key recovery. This article is 
+      intended to assist system architects and administrators in developing best 
+      practices for creating data recovery and data protection strategies using 
+      Windows XP and Windows Server 2003. </P>
+      <P>In addition to explaining strategies for data recovery and data 
+      protection, this article includes many step-by-step examples that 
+      illustrate how to set up the data recovery and data protection features 
+      you'll want to use when deploying a Windows XP or Windows Server 2003 data 
+      recovery and protection solution. </P>
+      <DIV style="MARGIN-TOP: 3px; MARGIN-BOTTOM: 10px"><A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top"><IMG 
+      height=9 alt="Top of page" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_up.gif" 
+      width=7 border=0></A><A class=topOfPage 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top">Top 
+      of page</A></DIV><A name=XSLTsection131121120120></A>
+      <H2>Related Links </H2>
+      <P>See the following resources for further information: </P>
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><A 
+            href="http://www.microsoft.com/windowsserver2003/techinfo/overview/security.mspx">Technical 
+            Overview of Security Services </A>at <A 
+            href="http://www.microsoft.com/windowsserver2003/techinfo/overview/security.mspx">http://www.microsoft.com/windowsserver2003/techinfo/overview/security.mspx</A></P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/evaluate/xpsec.mspx">What's 
+            New in Security for Windows XP </A>at <A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/evaluate/xpsec.mspx">http://www.microsoft.com/technet/prodtechnol/winxppro/evaluate/xpsec.mspx</A></P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/plan/pkienh.mspx">PKI 
+            Enhancements in Windows XP Professional and Windows Server 2003 
+            </A>at <A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/plan/pkienh.mspx">http://www.microsoft.com/technet/prodtechnol/winxppro/plan/pkienh.mspx</A></P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/evaluate/xpdotnet.mspx">Windows 
+            XP and .NET: An Overview </A>at <A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/evaluate/xpdotnet.mspx">http://www.microsoft.com/technet/prodtechnol/winxppro/evaluate/xpdotnet.mspx</A></P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><A 
+            href="http://www.microsoft.com/technet/prodtechnol/windows2000serv/deploy/depopt/2000cert.mspx">Windows 
+            2000 Certificate Services </A>at <A 
+            href="http://www.microsoft.com/technet/prodtechnol/windows2000serv/deploy/depopt/2000cert.mspx">http://www.microsoft.com/technet/prodtechnol/windows2000serv/deploy/depopt/2000cert.mspx</A></P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><A 
+            href="http://www.microsoft.com/technet/prodtechnol/windows2000serv/deploy/confeat/nt5efs.mspx">Encrypting 
+            File System for Windows 2000 </A>at <A 
+            href="http://www.microsoft.com/technet/prodtechnol/windows2000serv/deploy/confeat/nt5efs.mspx">http://www.microsoft.com/technet/prodtechnol/windows2000serv/deploy/confeat/nt5efs.mspx</A></P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><A 
+            href="http://support.microsoft.com/default.aspx?scid=kb;en-us;273856&amp;sd=tech">Third-Party 
+            Certification Authority Support for Encrypting File System </A>at <A 
+            href="http://support.microsoft.com/default.aspx?scid=kb;en-us;273856&amp;sd=tech">http://support.microsoft.com/default.aspx?scid=kb;en-us;273856&amp;sd=tech</A></P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><A href="http://msdn.microsoft.com/library/default.asp">Windows 
+            Platform SDK </A>at <A 
+            href="http://msdn.microsoft.com/library/default.asp">http://msdn.microsoft.com/library/default.asp</A></P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><A href="http://www.ietf.org/rfc/rfc2797.txt">Certificate 
+            Management Messages over CMS (CMC) </A>at <A 
+            href="http://www.ietf.org/rfc/rfc2797.txt">http://www.ietf.org/rfc/rfc2797.txt</A></P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><A href="http://www.rsasecurity.com/rsalabs/pkcs/pkcs-12/">PKCS 
+            #12 - Personal Information Exchange Syntax Standard </A>at <A 
+            href="http://www.rsasecurity.com/rsalabs/pkcs/pkcs-12/">http://www.rsasecurity.com/rsalabs/pkcs/pkcs-12/</A></P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/support/tshtcrl.mspx">Troubleshooting 
+            Certificate Status and Revocation </A>at <A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/support/tshtcrl.mspx">http://www.microsoft.com/technet/prodtechnol/winxppro/support/tshtcrl.mspx</A></P></TD></TR>
+        <TR>
+          <TD class=listBullet vAlign=top>•</TD>
+          <TD class=listItem>
+            <P><A 
+            href="http://www.microsoft.com/library/en-us/dnsecure/html/windataprotection-dpapi.asp">Data 
+            Protection API </A>at <A 
+            href="http://www.microsoft.com/library/en-us/dnsecure/html/windataprotection-dpapi.asp">http://www.microsoft.com/library/en-us/dnsecure/html/windataprotection-dpapi.asp</A></P></TD></TR></TBODY></TABLE>
+      <P>For the latest information about Windows XP Professional, see the 
+      Windows XP Web site at <A 
+      href="http://www.microsoft.com/windowsxp/pro/">http://www.microsoft.com/windowsxp/pro/</A>. 
+      </P>
+      <P>For the latest information about Windows Server 2003, see the Windows 
+      Server 2003 Web site at <A 
+      href="http://www.microsoft.com/windowsserver2003/default.mspx">http://www.microsoft.com/windowsserver2003/default.mspx</A></P>
+      <DIV style="MARGIN-TOP: 3px; MARGIN-BOTTOM: 10px"><A 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top"><IMG 
+      height=9 alt="Top of page" 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_up.gif" 
+      width=7 border=0></A><A class=topOfPage 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top">Top 
+      of page</A></DIV><A name=XSLTsection132121120120></A>
+      <H2>Knowledge Base Articles on EFS </H2>
+      <P>The following articles are part of the Microsoft product support 
+      knowledge base: </P>
+      <P>243756 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;243756&amp;sd=tech">HOWTO: 
+      Use Encrypting File System (EFS) with IIS </A></P>
+      <P>222022 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;222022&amp;sd=tech">Disabling 
+      EFS for All Computers in a Windows 2000-Based Domain </A></P>
+      <P>223338 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;223338&amp;sd=tech">Using 
+      a Certificate Authority for the Encrypting File Service </A></P>
+      <P>241201 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;241201&amp;sd=tech">How 
+      to Back Up Your Encrypting File System Private Key </A></P>
+      <P>242296 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;242296&amp;sd=tech">How 
+      to Restore an EFS Private Key for Encrypted Data Recovery </A></P>
+      <P>243026 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;243026&amp;sd=tech">Using 
+      Efsinfo.exe to Determine Information About Encrypted Files </A></P>
+      <P>243035 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;243035&amp;sd=tech">How 
+      to Disable/Enable EFS on a Standalone Windows 2000 Computer </A></P>
+      <P>255742 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;255742&amp;sd=tech">Methods 
+      for Recovering Encrypted Data Files </A></P>
+      <P>259732 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;259732&amp;sd=tech">EFS 
+      Recovery Agent Cannot Export Private Keys </A></P>
+      <P>264178 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;264178&amp;sd=tech">Description 
+      of the Windows 2000 Resource Kit Security Tools </A></P>
+      <P>272412 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;272412&amp;sd=tech">Error 
+      Message "Access Denied" When Starting a Program </A></P>
+      <P>273856 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;273856&amp;sd=tech">Third-Party 
+      Certificate Authority Support for EFS </A></P>
+      <P>230520 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;230520&amp;sd=tech">How 
+      to Encrypt Data Using EFS in Windows 2000 </A></P>
+      <P>222054 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;222054&amp;sd=tech">Encrypting 
+      Files in Windows 2000 </A></P>
+      <P>221997 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;221997&amp;sd=tech">Cannot 
+      Gain Access to Previously Encrypted Files on Windows 2000 </A></P>
+      <P>227825 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;227825&amp;sd=tech">Backup 
+      Tool Backs Up Files to Which You Do Not Have Read Access </A></P>
+      <P>227369 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;227369&amp;sd=tech">Default 
+      Behavior for Group Policy Extensions with Slow Link </A></P>
+      <P>230490 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;230490&amp;sd=tech">The 
+      Encrypted Data Recovery Policy for Encrypting File System </A></P>
+      <P>243850 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;243850&amp;sd=tech">Cannot 
+      Gain Access to Microsoft Encrypted File Systems </A></P>
+      <P>250581 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;250581&amp;sd=tech">Windows 
+      2000 Keywords for Searching the Microsoft Knowledge Base </A></P>
+      <P>256168 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;256168&amp;sd=tech">Cannot 
+      Open Encrypted Files with Multiple Windows Installations </A></P>
+      <P>257705 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;257705&amp;sd=tech">How 
+      to Reinitialize the EDRP on a Workgroup Computer </A></P>
+      <P>216899 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;216899&amp;sd=tech">Best 
+      Practice Methods for Windows 2000 Domain Controller Setup </A></P>
+      <P>223093 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;223093&amp;sd=tech">Encrypted 
+      Files Cannot Be Compressed </A></P>
+      <P>223178 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;223178&amp;sd=tech">Transferring 
+      Encrypted Files That Need to Be Recovered </A></P>
+      <P>223316 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;223316&amp;sd=tech">Best 
+      Practices for Encrypting File System </A></P>
+      <P>223448 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;223448&amp;sd=tech">Cannot 
+      Use Shared Encrypted Files in Windows 2000 </A></P>
+      <P>245044 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;245044&amp;sd=tech">"Warning: 
+      The Restore Destination Device..." During Restore </A></P>
+      <P>250494 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;250494&amp;sd=tech">"Access 
+      Is Denied" Error Message Appears w/ Correct Permissions </A></P>
+      <P>254156 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;254156&amp;sd=tech">Encrypted 
+      Files Made Available Offline Not Encrypted on Client </A></P>
+      <P>255554 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;255554&amp;sd=tech">Selecting 
+      Encrypted File Over Network Hangs Client Window </A></P>
+      <P>264064 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;264064&amp;sd=tech">"Access 
+      is Denied" When Encrypting/Decrypting Files or Folders </A></P>
+      <P>263419 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;263419&amp;sd=tech">Software 
+      Inventory on Encrypted Vol Degrades Performance </A></P>
+      <P>269397 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;269397&amp;sd=tech">Logon 
+      Process Hangs After Encrypting Files on Windows 2000 </A></P>
+      <P>272279 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;272279&amp;sd=tech">How 
+      to Troubleshoot FRS and DFS </A></P>
+      <P>283223 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;283223&amp;sd=tech">Recovery 
+      of Encrypted Files on a Server </A></P>
+      <P>248723 <A 
+      href="http://support.microsoft.com/default.aspx?scid=kb;en-us;248723&amp;sd=tech">INFO: 
+      Understanding Encrypted Directories </A></P>
+      <P>The information contained in this document represents the current view 
+      of Microsoft Corporation on the issues discussed as of the date of 
+      publication. Because Microsoft must respond to changing market conditions, 
+      it should not be interpreted to be a commitment on the part of Microsoft, 
+      and Microsoft cannot guarantee the accuracy of any information presented 
+      after the date of publication. </P>
+      <P>This technical article is for informational purposes only. MICROSOFT 
+      MAKES NO WARRANTIES, EXPRESS OR IMPLIED, IN THIS DOCUMENT. </P>
+      <P>Complying with all applicable copyright laws is the responsibility of 
+      the user. Without limiting the rights under copyright, no part of this 
+      document may be reproduced, stored in or introduced into a retrieval 
+      system, or transmitted in any form or by any means (electronic, 
+      mechanical, photocopying, recording, or otherwise), or for any purpose, 
+      without the express written permission of Microsoft Corporation. </P>
+      <P>Microsoft may have patents, patent applications, trademarks, 
+      copyrights, or other intellectual property rights covering subject matter 
+      in this document. Except as expressly provided in any written license 
+      agreement from Microsoft, the furnishing of this document does not give 
+      you any license to these patents, trademarks, copyrights, or other 
+      intellectual property. </P>
+      <P>© 2002 Microsoft Corporation. All rights reserved. Microsoft, Windows, 
+      and Windows NT are either registered trademarks or trademarks of Microsoft 
+      Corporation in the United States and/or other countries. </P>
+      <P>Other product and company names mentioned herein may be the trademarks 
+      of their respective owners. </P>
+      <P>Microsoft Corporation • One Microsoft Way • Redmond, WA 98052-6399 • 
+      USA </P><BR style="FONT-SIZE: 0pt" clear=all>
+      <DIV style="MARGIN-TOP: 16px; MARGIN-BOTTOM: 20px; WIDTH: 100%">
+      <TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+        <TBODY>
+        <TR>
+          <TD><A 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top"><IMG 
+            height=9 alt="Top of page" 
+            src="Encrypting File System in Windows XP and Windows Server 2003_files/arrow_px_up.gif" 
+            width=7 border=0></A><A class=topOfPage 
+            href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx#top">Top 
+            of page</A></TD></TR></TBODY></TABLE></DIV></DIV></TD></TR></TBODY></TABLE><?xml version="1.0" encoding="utf-16"?>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0 xmlns:asp="null" 
+xmlns:user="http://www.microsoft.com/MSCOM/MNP25/Schemas" 
+xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:shell="null">
+  <TBODY>
+  <TR vAlign=bottom>
+    <TD class=mnpMenuTop width=180>&nbsp;</TD>
+    <TD>
+      <DIV id=pagetools style="BEHAVIOR: url(#default#savefavorite)" 
+      onsave="c++; SetFirst('3');"><A 
+      onmouseover="window.status='View a printer-friendly version of this page'; return true" 
+      onclick="a++; SetFirst('1');" onmouseout="window.status=''; return true" 
+      href="http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx?pf=true" 
+      target=_new><IMG title="" height=16 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/print.gif" 
+      width=16 align=absMiddle border=0></IMG>&nbsp;Printer-Friendly 
+      Version</A><A onmouseover="window.status='Send this page'; return true" 
+      onclick="b++; SetFirst('2');" onmouseout="window.status=''; return true" 
+      href="mailto:?subject=Encrypting File System in Windows XP and Windows Server 2003&amp;body=http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx"><IMG 
+      title="" height=16 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/mail.gif" 
+      width=16 align=absMiddle border=0></IMG>&nbsp;Send This Page</A><A 
+      onmouseover="window.status='Add this page to your favorites'; return true" 
+      onclick=fnAddToFavs() onmouseout="window.status=''; return true" 
+      href="javascript:void(0);"><IMG title="" height=16 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/favs.gif" 
+      width=16 align=absMiddle border=0></IMG>&nbsp;Add to Favorites</A><A 
+      onmouseover="window.status='Comment on this page'; return true" 
+      onclick="d++; SetFirst('4');" onmouseout="window.status=''; return true" 
+      href="http://register.microsoft.com/contactus30/feedback40.asp?domain=technet" 
+      target=_new><IMG title="" height=16 alt=* 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/feedback.gif" 
+      width=16 align=absMiddle border=0></IMG>&nbsp;Comments</A></DIV><IFRAME 
+      id=ListenerFrame style="DISPLAY: none" src="about:blank" 
+      frameBorder=0></IFRAME>
+      <SCRIPT language=JavaScript>
+      FavUrl = "http://www.microsoft.com/technet/prodtechnol/winxppro/deploy/cryptfs.mspx"; FavTitle = "Encrypting File System in Windows XP and Windows Server 2003"; Rate = 0.0;
+      DialogWidth = 306; lc = "en-us"; DialogHeight = 290;
+      Host = "www.microsoft.com"; HostUrl = "/technet/prodtechnol/winxppro/deploy/cryptfs.mspx";
+      </SCRIPT>
+    </TD></TR></TBODY></TABLE><BR style="OVERFLOW: hidden; LINE-HEIGHT: 1px" 
+clear=all>
+<TABLE id=msviFooter cellSpacing=0 cellPadding=0 width="100%">
+  <TBODY>
+  <TR vAlign=bottom>
+    <TD id=msviFooter2 
+    style="FILTER: progid:DXImageTransform.Microsoft.Gradient(startColorStr='#FFFFFF', endColorStr='#ADADAD', gradientType='1')">
+      <DIV id=msviLocalFooter><NOBR><A 
+      href="http://go.microsoft.com/?linkid=317027">Manage Your Profile</A> 
+      |</NOBR><WBR><NOBR><A 
+      href="http://www.microsoft.com/technet/contactus.mspx">Contact Us</A> 
+      |</NOBR><WBR><NOBR><A 
+      href="http://www.microsoft.com/technet/abouttn/subscriptions/flash_register.mspx">Newsletter</A></NOBR></DIV>
+      <DIV id=msviGlobalFooter><SPAN dir=ltr>©2004 Microsoft Corporation. All 
+      rights reserved.&nbsp;</SPAN><NOBR><A 
+      href="http://www.microsoft.com/info/cpyright.mspx">Terms of Use</A> 
+      |</NOBR><WBR><NOBR><A 
+      href="http://www.microsoft.com/info/privacy.mspx">Privacy 
+      Statement</A></NOBR></DIV></TD>
+    <TD width=105 bgColor=#adadad><IMG title="" height=29 alt=Microsoft 
+      src="Encrypting File System in Windows XP and Windows Server 2003_files/text.jpg" 
+      width=105 border=0></TD></TR></TBODY></TABLE>
+<SCRIPT language=javascript>var msviFooter2;if (document.getElementById){msviFooter2 = document.getElementById("msviFooter2");msviFooter2.style.filter = "";}</SCRIPT>
+
+<TABLE height=58 cellSpacing=0 cellPadding=0 width="100%">
+  <TBODY>
+  <TR vAlign=top>
+    <TD>
+      <DIV style="WIDTH: 200px"></DIV></TD>
+    <TD 
+    style="FILTER: progid:DXImageTransform.Microsoft.Gradient(startColorStr='#FFFFFF', endColorStr='#ADADAD', gradientType='1')" 
+    width="100%"></TD></TR></TBODY></TABLE><LAYER visibility="hide">
+<DIV style="DISPLAY: none"><IMG height=0 hspace=0 
+src="Encrypting File System in Windows XP and Windows Server 2003_files/trans_pixel.gif" 
+width=0 border=0></DIV></LAYER></BODY></HTML>

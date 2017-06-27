@@ -1,0 +1,51 @@
+*****************************************************************
+* This script is from the Microsoft Press Book titled           *
+* "Microsoft® Windows Server™ 2008 PKI and Certificate Security" * 
+*  by Brian Komar                                               *
+*****************************************************************
+http://www.microsoft.com/MSPress/books/9549.aspx
+
+
+Readme for the Enroll.vbs Script
+================================
+
+The enroll.vbs script provides the following capabilities to Windows 2000, Windows XP, and Windows Server 2003.
+The enroll.vbs script does *not* work with Windows Vista or Windows Server 2008, due to depracation of Xenroll.dll.
+Please use certenrollsample.vbs or native enrollment methods for Windows Vista or Windows SErver 2008.
+
+The script has only been tested on Windows 2000, Windows XP, and Windows Server 2003 and provides the following capabilites:
+
+1) Enrollment of a signing certificate
+	cscript enroll.vbs /certtype <signcertname>
+
+2) Enrollment of an encryption certificate
+	cscript enroll.vbs /certtype <encryptcertname> 
+	cscript enroll.vbs /certtype <encryptcertname> 
+
+3) Enrollment of an encryption certificate that enables key archival
+	cscript enroll.vbs /certtype <encryptcertname> /archive /export  (Windows 2000)
+	cscript enroll.vbs /certtype <encryptcertname> /archive  (Windows XP/2003)		
+
+4) Enrollment of a certificate that requires signing by a signing certificate during the enrollment process. For example, the    certificate must be signed by a certificate that includes the Code Signing application policy OID.
+	cscript enroll.vbs /certtype <certname> /signapppol 1.3.6.1.5.5.7.3.3
+	
+5) Enrollment of a certificate that enables strong private key protection
+	cscript enroll.vbs /certtype <signcertname> /strongkey
+
+6) Assignment of a friendly name to a certificate request
+	cscript enroll.vbs /certtype <signcertname> /fn "My first signing certificate"
+
+7) Renewal of a certificate based on the renewal period in days from the expiration of the certificate. For example, to       renew a User certificate template, six weeks before its expiration (42 days), use the following command to indicate that    the certificate that is renewed must contain the Client Authentication, Encrypting File System, and Secure Email EKU OIDs
+	cscript enroll.vbs /certtype User /renew 42 /eku 1.3.6.1.5.5.7.3.2 /eku 1.3.6.1.4.1.311.10.3.4 /eku 1.3.6.1.5.5.7.3.4
+
+8) Define which CSP and Key length to use in a certificate request. For example, to use the Enhanced CSP with a key length of    2048 bits, use the following command line:
+	cscript enroll.vbs /certtype keyrecoveryagent /csp enhanced /keyl 1024
+	
+These options can be combined in various ways to meet your certificate enrollment requirements.
+
+Regards,
+
+Brian Komar
+Kenneth Jackson
+
+With special thanks to Carlos Lopez and Gary Cole!!!
